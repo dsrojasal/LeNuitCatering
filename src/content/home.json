@@ -8,7 +8,7 @@
       "href": "#contacto"
     },
     "secondaryCta": {
-      "label": "Ver la carta",
+      "label": "Ver Portafolio",
       "href": "#carta"
     },
     "footerLocation": "Bogotá, Colombia",
@@ -28,7 +28,7 @@
     "portraitAlt": "Luna Moreno, chef y fundadora de La Nuit Catering"
   },
   "portfolio": {
-    "title": "La carta",
+    "title": "Portafolio",
     "lede": "Platos que salieron de nuestra cocina y llegaron a una mesa. Una selección de entradas, fuertes, postres y pequeños bocados para imaginar tu propio evento.",
     "note": "Cada menú se diseña para el evento. Estas son algunas de las creaciones que podemos adaptar a tu mesa.",
     "allLabel": "Todo",
