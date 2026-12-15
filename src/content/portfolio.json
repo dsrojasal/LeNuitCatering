@@ -1,0 +1,174 @@
+{
+  "categories": [
+    "Entradas",
+    "Fuertes",
+    "Postres",
+    "Pasabocas",
+    "Bebidas",
+    "Desayunos",
+    "Estaciones"
+  ],
+  "dishes": [
+    {
+      "title": "Lomo al trapo con ensalada de mazorca",
+      "category": "Fuertes",
+      "description": "Lomo al trapo, milhojas de papa trufada y ensalada de mazorca asada.",
+      "image": "/src/assets/portfolio/img18.jpg",
+      "alt": "Lomo al trapo con ensalada de mazorca asada de La Nuit Catering"
+    },
+    {
+      "title": "Orzo cremoso con salmón y espárragos",
+      "category": "Fuertes",
+      "description": "Salmón, orzo cremoso y espárragos salteados en una combinación de color y textura.",
+      "image": "/src/assets/portfolio/img15.jpg",
+      "alt": "Orzo cremoso con salmón y espárragos de La Nuit Catering"
+    },
+    {
+      "title": "Pie de limón",
+      "category": "Postres",
+      "description": "Base crocante, crema de limón y un merengue ligero para cerrar con frescura.",
+      "image": "/src/assets/portfolio/img10.jpg",
+      "alt": "Pie de limón de La Nuit Catering"
+    },
+    {
+      "title": "Láminas de tilapia con leche de tigre de ajíes",
+      "category": "Entradas",
+      "description": "Tilapia en láminas finas con leche de tigre de ajíes y un toque acevichado.",
+      "image": "/src/assets/portfolio/img22.jpg",
+      "alt": "Láminas de tilapia con leche de tigre de ajíes de La Nuit Catering"
+    },
+    {
+      "title": "Flor de Jamaica",
+      "category": "Bebidas",
+      "description": "Bebida de flor de Jamaica, servida bien fría y con un final floral.",
+      "image": "/src/assets/portfolio/img13.jpg",
+      "alt": "Bebida de flor de Jamaica de La Nuit Catering"
+    },
+    {
+      "title": "Lomo en salsa de panela y croqueta de queso",
+      "category": "Fuertes",
+      "description": "Salsa de panela, croqueta de queso y verduras al wok con acentos colombianos.",
+      "image": "/src/assets/portfolio/img16.jpg",
+      "alt": "Lomo en salsa de panela con croqueta de queso de La Nuit Catering"
+    },
+    {
+      "title": "Ceviche de tilapia y leche de tigre",
+      "category": "Entradas",
+      "description": "Leche de tigre de limón mandarino, hierbas frescas y un toque cítrico que abre el apetito.",
+      "image": "/src/assets/portfolio/img6.jpg",
+      "alt": "Ceviche de tilapia con leche de tigre de limón mandarino de La Nuit Catering"
+    },
+    {
+      "title": "Dúo de lomo de res con funghi porcini",
+      "category": "Fuertes",
+      "description": "Dúo de lomo, cowboy butter, funghi porcini y milhojas de papa trufada.",
+      "image": "/src/assets/portfolio/img24.jpg",
+      "alt": "Dúo de lomo de res con funghi porcini de La Nuit Catering"
+    },
+    {
+      "title": "Sodas de frutos amarillos y rojos",
+      "category": "Bebidas",
+      "description": "Sodas de fruta, servidas en cristalería para recibir a los invitados.",
+      "image": "/src/assets/portfolio/img23.jpg",
+      "alt": "Sodas de frutos amarillos y rojos de La Nuit Catering"
+    },
+    {
+      "title": "Arepa de maíz con verduras al wok",
+      "category": "Pasabocas",
+      "description": "Versión vegana de un clásico colombiano, con verduras salteadas y hierbas.",
+      "image": "/src/assets/portfolio/img11.jpg",
+      "alt": "Arepa de maíz con verduras al wok de La Nuit Catering"
+    },
+    {
+      "title": "Tostada de masa madre con huevo y aguacate",
+      "category": "Desayunos",
+      "description": "Pan de masa madre, huevo revuelto, aguacate y una reducción de balsámico.",
+      "image": "/src/assets/portfolio/img20.jpg",
+      "alt": "Tostada de pan de masa madre con huevo, aguacate y balsámico de La Nuit Catering"
+    },
+    {
+      "title": "Cordón blue con milhojas de papa",
+      "category": "Fuertes",
+      "description": "Salsa de champiñones, milhojas de papa y un atado de verduras para un plato de cena.",
+      "image": "/src/assets/portfolio/img14.jpg",
+      "alt": "Cordón blue con salsa de champiñones y milhojas de papa de La Nuit Catering"
+    },
+    {
+      "title": "Arroz de coco y plátanos tentación",
+      "category": "Entradas",
+      "description": "Arroz cremoso de coco con plátano caramelizado y especias cálidas.",
+      "image": "/src/assets/portfolio/img7.jpg",
+      "alt": "Arroz de coco con plátanos tentación de La Nuit Catering"
+    },
+    {
+      "title": "Parfait de frutos rojos y quiche lorraine",
+      "category": "Desayunos",
+      "description": "Contraste de fruta fresca y una quiche de sabor profundo para empezar el día.",
+      "image": "/src/assets/portfolio/img3.jpg",
+      "alt": "Parfait de frutos rojos y quiche lorraine de La Nuit Catering"
+    },
+    {
+      "title": "Deditos de calamar con acevichado",
+      "category": "Pasabocas",
+      "description": "Calamar crujiente con una salsa acevichada para un bocado salado y luminoso.",
+      "image": "/src/assets/portfolio/img9.jpg",
+      "alt": "Deditos de calamar con acevichado de La Nuit Catering"
+    },
+    {
+      "title": "Estación de café",
+      "category": "Estaciones",
+      "description": "Café sencillo o VIP para acompañar la sobremesa y alargar la conversación.",
+      "image": "/src/assets/portfolio/img19.jpg",
+      "alt": "Estación de café de La Nuit Catering"
+    },
+    {
+      "title": "Orzo en salsa de alcaparras con salmón",
+      "category": "Fuertes",
+      "description": "Salmón al horno sobre orzo en salsa de alcaparras, con un perfil salino y fresco.",
+      "image": "/src/assets/portfolio/img17.jpg",
+      "alt": "Orzo en salsa de alcaparras con salmón al horno de La Nuit Catering"
+    },
+    {
+      "title": "Crema de la casa",
+      "category": "Entradas",
+      "description": "Una crema suave para abrir la cena, con aceite de hierbas y pan de la casa.",
+      "image": "/src/assets/portfolio/img25.jpg",
+      "alt": "Crema de la casa de La Nuit Catering"
+    },
+    {
+      "title": "Alfajores",
+      "category": "Postres",
+      "description": "Bocados dulces de textura suave, pensados para compartir al final de la noche.",
+      "image": "/src/assets/portfolio/img2.jpg",
+      "alt": "Alfajores artesanales de La Nuit Catering"
+    },
+    {
+      "title": "Mousse de chocolate semiamargo y blanco",
+      "category": "Postres",
+      "description": "Dos chocolates, dos texturas y un final limpio, sin exceso de dulce.",
+      "image": "/src/assets/portfolio/img4.jpg",
+      "alt": "Mousse de chocolate semiamargo y chocolate blanco de La Nuit Catering"
+    },
+    {
+      "title": "Mini bowl oriental",
+      "category": "Pasabocas",
+      "description": "Una entrada pequeña de inspiración oriental, fresca y fácil de comer de pie.",
+      "image": "/src/assets/portfolio/img8.jpg",
+      "alt": "Mini bowl oriental de La Nuit Catering"
+    },
+    {
+      "title": "Mousse de maracuyá",
+      "category": "Postres",
+      "description": "Tartaletas individuales con crema de maracuyá y un acabado delicado.",
+      "image": "/src/assets/portfolio/img1.jpg",
+      "alt": "Mousse de maracuyá en tartaletas individuales de La Nuit Catering"
+    },
+    {
+      "title": "Mousse de chocolate amargo",
+      "category": "Postres",
+      "description": "Chocolate amargo montado a mano, con una presentación sobria y precisa.",
+      "image": "/src/assets/portfolio/img5.jpg",
+      "alt": "Mousse de chocolate amargo de La Nuit Catering"
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+media:
+  - name: dishes
+    label: Fotos de la carta
+    input: src/assets/portfolio
+    output: /src/assets/portfolio
+    categories: [image]
+    rename: safe
+    maxsize: 8MB
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: site
+    label: Datos generales
+    type: file
+    path: src/content/site.json
+    fields:
+      - name: name
+        label: Nombre de la marca
+        type: string
+        required: true
+      - name: domain
+        label: Dominio del sitio
+        type: string
+        required: true
+        description: >-
+          Incluye https:// y sin barra final. Ejemplo: https://lenuitcatering.com
+      - name: seo
+        label: Google y redes sociales
+        type: object
+        fields:
+          - name: title
+            label: Título para Google
+            type: string
+            required: true
+          - name: description
+            label: Descripción para Google
+            type: text
+            required: true
+      - name: contact
+        label: Contacto y redes
+        type: object
+        fields:
+          - name: phoneDisplay
+            label: Teléfono visible
+            type: string
+            required: true
+          - name: phoneHref
+            label: Enlace del teléfono
+            type: string
+            required: true
+            description: >-
+              Debe empezar por tel: y el número sin espacios. Ejemplo: tel:+573007666642
+          - name: whatsapp
+            label: Enlace de WhatsApp
+            type: string
+            required: true
+            description: >-
+              Ejemplo: https://wa.me/573007666642
+          - name: instagram
+            label: Enlace de Instagram
+            type: string
+            required: true
+          - name: instagramLabel
+            label: Usuario de Instagram
+            type: string
+            required: true
+          - name: location
+            label: Ubicación
+            type: string
+          - name: hours
+            label: Horario
+            type: string
+      - name: brand
+        label: Marca
+        type: object
+        fields:
+          - name: wordmark
+            label: Nombre en el logo y el pie
+            type: string
+            description: >-
+              Aparece en el encabezado, el inicio y el pie. Mantenlo corto y en
+              mayúsculas para conservar el diseño.
+          - name: tagline
+            label: Frase bajo el logo
+            type: string
+            description: >-
+              Mejor corta. Aparece en el encabezado y en el menú del celular.
+          - name: creditName
+            label: Crédito del sitio
+            type: string
+          - name: creditUrl
+            label: Enlace del crédito
+            type: string
+      - name: nav
+        label: Menú de navegación
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{label}'
+        description: >-
+          Agrega, quita o reordena enlaces. Usa textos cortos y elige una
+          sección existente para que el enlace funcione.
+        fields:
+          - name: label
+            label: Texto del enlace
+            type: string
+            required: true
+          - name: href
+            label: Sección a la que lleva
+            type: select
+            required: true
+            options:
+              values:
+                - '#inicio'
+                - '#carta'
+                - '#sobre'
+                - '#experiencias'
+                - '#proceso'
+                - '#contacto'
+      - name: cta
+        label: Botón principal del encabezado
+        type: object
+        fields:
+          - name: label
+            label: Texto del botón
+            type: string
+          - name: href
+            label: Sección a la que lleva
+            type: select
+            options:
+              values:
+                - '#carta'
+                - '#sobre'
+                - '#experiencias'
+                - '#proceso'
+                - '#contacto'
+      - name: labels
+        label: Botones y textos de accesibilidad
+        type: object
+        description: >-
+          Textos que ayudan a navegar con lector de pantalla o que aparecen en
+          botones pequeños. Puedes ajustarlos si cambias el contenido.
+        fields:
+          - name: skipToContent
+            label: Saltar al contenido
+            type: string
+          - name: brandHomeAria
+            label: Descripción del enlace al inicio
+            type: string
+          - name: menuOpen
+            label: Abrir menú
+            type: string
+          - name: menuClose
+            label: Cerrar menú
+            type: string
+          - name: videoPause
+            label: Pausar video de fondo
+            type: string
+          - name: videoPlay
+            label: Reproducir video de fondo
+            type: string
+          - name: portfolioFilterAria
+            label: Filtrar la carta
+            type: string
+          - name: portfolioCategoriesAria
+            label: Categorías de platos
+            type: string
+          - name: portfolioOpen
+            label: Ver más (se une al título del plato)
+            type: string
+          - name: lightboxClose
+            label: Cerrar imagen
+            type: string
+          - name: lightboxPrev
+            label: Imagen anterior
+            type: string
+          - name: lightboxNext
+            label: Imagen siguiente
+            type: string
+          - name: footerExplore
+            label: Título Explora del pie
+            type: string
+          - name: footerContact
+            label: Título Hablemos del pie
+            type: string
+          - name: footerNavAria
+            label: Navegación del pie de página
+            type: string
+          - name: footerContactAria
+            label: Datos de contacto del pie
+            type: string
+          - name: footerRights
+            label: Todos los derechos reservados
+            type: string
+          - name: footerCredit
+            label: Creado por
+            type: string
+          - name: instagramAria
+            label: Descripción del enlace de Instagram
+            type: string
+          - name: whatsappAria
+            label: Descripción del enlace de WhatsApp
+            type: string
+
+  - name: home
+    label: Página de inicio
+    type: file
+    path: src/content/home.json
+    fields:
+      - name: hero
+        label: Inicio (portada)
+        type: object
+        fields:
+          - name: submark
+            label: Frase bajo LA NUIT
+            type: string
+          - name: title
+            label: Título principal
+            type: text
+            description: >-
+              Puedes usar Enter para forzar un salto de línea. Si queda más
+              largo, el diseño adapta el espacio automáticamente.
+          - name: lede
+            label: Texto debajo del título
+            type: text
+          - name: primaryCta
+            label: Botón dorado
+            type: object
+            fields:
+              - name: label
+                label: Texto
+                type: string
+              - name: href
+                label: Sección a la que lleva
+                type: select
+                options:
+                  values:
+                    - '#carta'
+                    - '#sobre'
+                    - '#experiencias'
+                    - '#proceso'
+                    - '#contacto'
+          - name: secondaryCta
+            label: Botón transparente
+            type: object
+            fields:
+              - name: label
+                label: Texto
+                type: string
+              - name: href
+                label: Sección a la que lleva
+                type: select
+                options:
+                  values:
+                    - '#carta'
+                    - '#sobre'
+                    - '#experiencias'
+                    - '#proceso'
+                    - '#contacto'
+          - name: footerLocation
+            label: Ubicación al pie de la portada
+            type: string
+          - name: footerTagline
+            label: Frase al pie de la portada
+            type: string
+          - name: scrollCue
+            label: Texto Desliza
+            type: string
+      - name: about
+        label: Sobre Luna
+        type: object
+        fields:
+          - name: title
+            label: Título
+            type: text
+            description: Usa Enter para separar las dos líneas del título.
+          - name: paragraphs
+            label: Párrafos
+            type: text
+            list: true
+            description: >-
+              Agrega o quita párrafos con los botones. Si dejas uno vacío, no
+              se muestra.
+          - name: quote
+            label: Frase destacada
+            type: text
+          - name: quoteCaption
+            label: Firma de la frase
+            type: string
+          - name: portraitName
+            label: Nombre en la foto
+            type: string
+          - name: portraitRole
+            label: Cargo en la foto
+            type: string
+          - name: portraitAlt
+            label: Descripción de la foto
+            type: string
+      - name: portfolio
+        label: La carta (textos)
+        type: object
+        fields:
+          - name: title
+            label: Título
+            type: text
+          - name: lede
+            label: Introducción
+            type: text
+          - name: note
+            label: Nota junto a los filtros
+            type: text
+          - name: allLabel
+            label: Texto del filtro Todo
+            type: string
+          - name: empty
+            label: Mensaje si no hay platos
+            type: text
+            description: Se muestra cuando la lista de platos está vacía.
+      - name: services
+        label: Experiencias
+        type: object
+        fields:
+          - name: title
+            label: Título
+            type: text
+          - name: lede
+            label: Introducción
+            type: text
+          - name: cta
+            label: Botón
+            type: object
+            fields:
+              - name: label
+                label: Texto
+                type: string
+              - name: href
+                label: Sección a la que lleva
+                type: select
+                options:
+                  values:
+                    - '#carta'
+                    - '#sobre'
+                    - '#experiencias'
+                    - '#proceso'
+                    - '#contacto'
+          - name: items
+            label: Servicios
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{title}'
+            description: Agrega, quita o reordena servicios libremente.
+            fields:
+              - name: title
+                label: Título
+                type: string
+                required: true
+              - name: description
+                label: Descripción
+                type: text
+      - name: process
+        label: Cómo trabajamos
+        type: object
+        fields:
+          - name: title
+            label: Título
+            type: text
+            description: Usa Enter para separar las dos líneas del título.
+          - name: lede
+            label: Introducción
+            type: text
+          - name: trackAria
+            label: Descripción accesible de las etapas
+            type: string
+          - name: items
+            label: Etapas
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{number} · {title}'
+            description: Agrega, quita o reordena etapas libremente.
+            fields:
+              - name: number
+                label: Número
+                type: string
+                description: 'Ejemplo: 01, 02, 03...'
+              - name: title
+                label: Título
+                type: string
+                required: true
+              - name: description
+                label: Descripción
+                type: text
+      - name: contact
+        label: Contacto y formulario
+        type: object
+        fields:
+          - name: title
+            label: Título
+            type: text
+            description: Usa Enter para separar las dos líneas del título.
+          - name: lede
+            label: Introducción
+            type: text
+          - name: whatsappNote
+            label: Nota bajo el teléfono
+            type: string
+          - name: instagramNote
+            label: Nota bajo Instagram
+            type: string
+          - name: formTitle
+            label: Título del formulario
+            type: string
+          - name: formIntro
+            label: Aclaración sobre los campos
+            type: text
+          - name: form
+            label: Campos del formulario
+            type: object
+            fields:
+              - name: name
+                label: Nombre
+                type: object
+                fields:
+                  - name: label
+                    label: Etiqueta
+                    type: string
+                  - name: placeholder
+                    label: Texto de ejemplo dentro del campo
+                    type: string
+              - name: phone
+                label: Teléfono
+                type: object
+                fields:
+                  - name: label
+                    label: Etiqueta
+                    type: string
+                  - name: placeholder
+                    label: Texto de ejemplo dentro del campo
+                    type: string
+              - name: event
+                label: Tipo de evento
+                type: object
+                fields:
+                  - name: label
+                    label: Etiqueta
+                    type: string
+                  - name: placeholder
+                    label: Opción inicial desplegable
+                    type: string
+                  - name: options
+                    label: Opciones
+                    type: string
+                    list: true
+                    description: Agrega, quita o reordena las opciones del desplegable.
+              - name: date
+                label: Fecha aproximada
+                type: object
+                fields:
+                  - name: label
+                    label: Etiqueta
+                    type: string
+              - name: guests
+                label: Número de invitados
+                type: object
+                fields:
+                  - name: label
+                    label: Etiqueta
+                    type: string
+                  - name: placeholder
+                    label: Texto de ejemplo dentro del campo
+                    type: string
+              - name: place
+                label: Lugar del evento
+                type: object
+                fields:
+                  - name: label
+                    label: Etiqueta
+                    type: string
+                  - name: placeholder
+                    label: Texto de ejemplo dentro del campo
+                    type: string
+              - name: message
+                label: Cuéntanos sobre tu evento
+                type: object
+                fields:
+                  - name: label
+                    label: Etiqueta
+                    type: string
+                  - name: placeholder
+                    label: Texto de ejemplo dentro del campo
+                    type: string
+          - name: submit
+            label: Texto del botón de envío
+            type: string
+          - name: note
+            label: Nota al pie del formulario
+            type: text
+            description: >-
+              Se muestra antes del enlace de WhatsApp. El enlace usa la
+              dirección de WhatsApp de Datos generales.
+          - name: noteLink
+            label: Texto del enlace final
+            type: string
+      - name: footer
+        label: Pie de página
+        type: object
+        fields:
+          - name: description
+            label: Descripción de la marca
+            type: text
+
+  - name: portfolio
+    label: La carta (platos y fotos)
+    type: file
+    path: src/content/portfolio.json
+    fields:
+      - name: categories
+        label: Orden de las categorías
+        type: string
+        list: true
+        description: >-
+          Solo se muestran las categorías que tengan al menos un plato. Esta
+          lista define el orden de los filtros.
+      - name: dishes
+        label: Platos
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        description: >-
+          Agrega, quita o reordena platos aquí. Cada plato aparece en la
+          galería y en su ficha al ampliarlo.
+        fields:
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: category
+            label: Categoría
+            type: string
+            required: true
+            description: >-
+              Escribe una categoría existente (Entradas, Fuertes, Postres,
+              Pasabocas, Bebidas, Desayunos o Estaciones) o crea una nueva.
+              Las categorías nuevas aparecen como filtro automáticamente.
+          - name: description
+            label: Descripción
+            type: text
+            description: Texto que se muestra al ampliar la foto.
+          - name: image
+            label: Foto
+            type: image
+            required: true
+            options:
+              media: dishes
+            description: >-
+              Sube una foto nueva o elige una de la biblioteca Fotos de la
+              carta. Se optimiza automáticamente.
+          - name: alt
+            label: Descripción de la foto
+            type: string
+            description: >-
+              Texto para personas que no pueden ver la imagen. Si lo dejas
+              vacío, se usa el título del plato.

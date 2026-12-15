@@ -94,6 +94,7 @@
   figure,
   blockquote {
     margin: 0;
+    overflow-wrap: break-word;
   }
 
   h1,
@@ -241,6 +242,7 @@
     font-weight: 500;
     letter-spacing: 0.045em;
     line-height: 1;
+    overflow-wrap: break-word;
     text-align: center;
     transition:
       background-color 280ms var(--ease),
@@ -926,6 +928,16 @@
   margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
+.portfolio-empty {
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+  border-top: 1px solid color-mix(in srgb, var(--forest) 14%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--forest) 14%, transparent);
+  color: color-mix(in srgb, var(--forest) 70%, transparent);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.15;
+}
+
 .portfolio-aside {
   align-self: start;
 }
@@ -935,6 +947,7 @@
   flex-direction: column;
   align-items: stretch;
   gap: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--forest) 16%, transparent);
 }
 
 .filter-button {
@@ -952,10 +965,6 @@
   transition:
     color 250ms ease,
     padding-left 250ms var(--ease);
-}
-
-.filter-button:last-child {
-  border-bottom: 1px solid color-mix(in srgb, var(--forest) 16%, transparent);
 }
 
 .filter-button:hover,
@@ -1061,6 +1070,7 @@
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: clamp(1.15rem, 1.45vw, 1.42rem);
   line-height: 1.1;
+  overflow-wrap: break-word;
   transition: color 300ms var(--ease);
 }
 
@@ -1149,7 +1159,7 @@
 .process-track {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
   gap: clamp(1.5rem, 3vw, 2.6rem);
   margin-top: clamp(3rem, 6vw, 5rem);
   border-top: 1px solid color-mix(in srgb, var(--forest) 15%, transparent);
@@ -1411,6 +1421,10 @@
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
   gap: 2rem;
   padding-block: clamp(3rem, 6vw, 5rem) 2rem;
+}
+
+.footer-top--two {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
 }
 
 .footer-brand p {
@@ -1895,14 +1909,9 @@
     gap: 0 1rem;
   }
 
-  .filter-button,
-  .filter-button:last-child {
+  .filter-button {
     border-top: 1px solid color-mix(in srgb, var(--forest) 16%, transparent);
     border-bottom: 0;
-  }
-
-  .filter-button:nth-last-child(-n + 3) {
-    border-bottom: 1px solid color-mix(in srgb, var(--forest) 16%, transparent);
   }
 
   .plate-card {
@@ -2077,14 +2086,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .filter-button:nth-last-child(-n + 3) {
-    border-bottom: 0;
-  }
-
-  .filter-button:nth-last-child(-n + 2) {
-    border-bottom: 1px solid color-mix(in srgb, var(--forest) 16%, transparent);
-  }
-
   .plate-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.7rem 0.9rem;
@@ -2189,6 +2190,12 @@
   width: 1px;
   height: 2px;
   pointer-events: none;
+}
+
+/* Single-column states when optional groups are emptied */
+.services-layout.services-layout--single,
+.portfolio-layout.portfolio-layout--single {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 section[id] {

@@ -1,75 +1,84 @@
 ---
-import { site } from '../data/config';
 import Icon from './Icon.astro';
+import { home, site } from '../lib/content';
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="shell">
-    <div class="footer-top">
+    <div
+      class:list={['footer-top', { 'footer-top--two': site.nav.length === 0 }]}
+    >
       <div class="footer-brand">
-        <p class="brand-name">LA NUIT</p>
-        <p>
-          Catering de autor en Bogotá. Cocina de temporada, montaje cuidado y una mesa que se
-          recuerda.
-        </p>
+        <p class="brand-name">{site.brand.wordmark}</p>
+        {home.footer.description.trim() && <p>{home.footer.description}</p>}
         <div class="footer-social">
           <a
             class="social-button"
-            href={site.instagram}
+            href={site.contact.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Instagram de La Nuit Catering"
+            aria-label={site.labels.instagramAria}
           >
             <Icon name="instagram" size={18} />
           </a>
           <a
             class="social-button"
-            href={site.whatsapp}
+            href={site.contact.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="WhatsApp de La Nuit Catering"
+            aria-label={site.labels.whatsappAria}
           >
             <Icon name="whatsapp" size={18} />
           </a>
         </div>
       </div>
 
-      <div>
-        <p class="footer-heading">Explora</p>
-        <nav class="footer-nav" aria-label="Navegación del pie de página">
-          <a href="#carta">La carta</a>
-          <a href="#sobre">Sobre Luna</a>
-          <a href="#experiencias">Experiencias</a>
-          <a href="#proceso">Cómo trabajamos</a>
-          <a href="#contacto">Contacto</a>
-        </nav>
-      </div>
+      {
+        site.nav.length > 0 && (
+          <div>
+            <p class="footer-heading">{site.labels.footerExplore}</p>
+            <nav class="footer-nav" aria-label={site.labels.footerNavAria}>
+              {site.nav.map((item) => (
+                <a href={item.href}>{item.label}</a>
+              ))}
+            </nav>
+          </div>
+        )
+      }
 
       <div>
-        <p class="footer-heading">Hablemos</p>
-        <nav class="footer-nav" aria-label="Datos de contacto">
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a>
-          <a href={site.instagram} target="_blank" rel="noopener noreferrer">{site.instagramLabel}</a>
-          <span>{site.location}</span>
-          <span>{site.hours}</span>
+        <p class="footer-heading">{site.labels.footerContact}</p>
+        <nav class="footer-nav" aria-label={site.labels.footerContactAria}>
+          <a href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer">
+            {site.contact.phoneDisplay}
+          </a>
+          <a href={site.contact.instagram} target="_blank" rel="noopener noreferrer">
+            {site.contact.instagramLabel}
+          </a>
+          <span>{site.contact.location}</span>
+          <span>{site.contact.hours}</span>
         </nav>
       </div>
     </div>
 
     <div class="footer-wordmark" aria-hidden="true">
-      <span>LA NUIT</span>
+      <span>{site.brand.wordmark}</span>
     </div>
 
     <div class="footer-bottom">
-      <p>© {year} La Nuit Catering. Todos los derechos reservados.</p>
-      <p class="footer-credit">
-        Creado por
-        <a href="https://github.com/dsrojasal" target="_blank" rel="noopener noreferrer">
-          Daniel Santiago Rojas
-        </a>
-      </p>
+      <p>© {year} {site.name}. {site.labels.footerRights}</p>
+      {
+        site.brand.creditName.trim() && (
+          <p class="footer-credit">
+            {site.labels.footerCredit}
+            <a href={site.brand.creditUrl} target="_blank" rel="noopener noreferrer">
+              {site.brand.creditName}
+            </a>
+          </p>
+        )
+      }
     </div>
   </div>
 </footer>

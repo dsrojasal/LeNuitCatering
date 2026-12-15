@@ -1,29 +1,28 @@
 ---
 import { Image } from 'astro:assets';
 import chef from '../assets/brand/chef.png';
+import Multiline from './Multiline.astro';
+import { home } from '../lib/content';
+
+const { about } = home;
+const paragraphs = about.paragraphs.map((paragraph) => paragraph.trim()).filter(Boolean);
+const hasQuote = Boolean(about.quote.trim());
 ---
 
 <section class="section about" id="sobre" aria-labelledby="about-title">
   <div class="shell about-layout">
     <div class="about-copy reveal" data-reveal>
-      <h2 class="about-title" id="about-title">Detrás de<br />La Nuit</h2>
-      <p class="about-lede">
-        Soy Luna Moreno, chef y creadora de La Nuit Catering. Estudié gastronomía con la convicción
-        de que la comida puede ir más allá del sabor: puede transmitir amor, arte y conexión.
-      </p>
-      <p class="about-lede">
-        En cada evento combino técnicas de alta cocina con una presentación artística y sensorial.
-        Diseñamos menús para bodas, cumpleaños, empresas y celebraciones privadas, cuidando desde
-        la ambientación hasta la última presentación de los platos.
-      </p>
+      <h2 class="about-title" id="about-title"><Multiline text={about.title} /></h2>
+      {paragraphs.map((paragraph) => <p class="about-lede">{paragraph}</p>)}
 
-      <figure class="about-quote">
-        <blockquote>
-          “La gastronomía también puede ser un lenguaje del alma: cada plato, cada aroma y cada
-          textura cuenta algo.”
-        </blockquote>
-        <figcaption>Luna Moreno, chef y fundadora</figcaption>
-      </figure>
+      {
+        hasQuote && (
+          <figure class="about-quote">
+            {about.quote.trim() && <blockquote>{about.quote}</blockquote>}
+            {about.quoteCaption.trim() && <figcaption>{about.quoteCaption}</figcaption>}
+          </figure>
+        )
+      }
     </div>
 
     <figure class="reveal" data-reveal>
@@ -33,14 +32,14 @@ import chef from '../assets/brand/chef.png';
           src={chef}
           widths={[360, 540, 720]}
           sizes="(max-width: 900px) 70vw, 34vw"
-          alt="Luna Moreno, chef y fundadora de La Nuit Catering"
+          alt={about.portraitAlt || about.portraitName}
           loading="lazy"
           decoding="async"
           quality={88}
         />
         <figcaption class="portrait-caption">
-          <strong>Luna Moreno</strong>
-          Chef y fundadora
+          <strong>{about.portraitName}</strong>
+          {about.portraitRole}
         </figcaption>
       </div>
     </figure>

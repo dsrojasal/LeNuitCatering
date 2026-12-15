@@ -1,9 +1,11 @@
 ---
 import { Picture } from 'astro:assets';
-import { categories, dishes } from '../data/portfolio';
+import { categories, categoryCounts, dishes, home, site } from '../lib/content';
 import { layoutGallery } from '../data/gallery-layout';
 import Icon from './Icon.astro';
+import Multiline from './Multiline.astro';
 
+const { portfolio } = home;
 const layouts = layoutGallery(dishes.length);
 
 const gallery = dishes.map((dish, index) => ({
@@ -12,88 +14,115 @@ const gallery = dishes.map((dish, index) => ({
   layout: layouts[index] ?? { span: 6, ratio: 1 },
 }));
 
-const counts = Object.fromEntries(
-  categories.map((category) => [category, dishes.filter((dish) => dish.category === category).length]),
-);
+const filterCategories = categories.filter((category) => (categoryCounts[category] ?? 0) > 0);
+const hasDishes = dishes.length > 0;
+const hasFilters = hasDishes;
+const hasNote = Boolean(portfolio.note.trim());
+const hasAside = hasFilters || hasNote;
 ---
 
 <section class="section portfolio" id="carta" aria-labelledby="portfolio-title">
   <div class="shell">
     <div class="portfolio-head reveal" data-reveal>
       <div>
-        <h2 class="section-title" id="portfolio-title">La carta</h2>
+        <h2 class="section-title" id="portfolio-title"><Multiline text={portfolio.title} /></h2>
       </div>
       <div>
-        <p class="section-lede">
-          Platos que salieron de nuestra cocina y llegaron a una mesa. Una selección de entradas,
-          fuertes, postres y pequeños bocados para imaginar tu propio evento.
-        </p>
+        {portfolio.lede.trim() && <p class="section-lede">{portfolio.lede}</p>}
       </div>
     </div>
 
-    <div class="portfolio-layout">
-      <aside class="portfolio-aside reveal" data-reveal aria-label="Filtrar la carta">
-        <div class="filters" role="group" aria-label="Categorías de platos">
-          <button class="filter-button" type="button" data-filter="all" aria-pressed="true">
-            <span>Todo</span>
-            <span class="filter-count">{dishes.length}</span>
-          </button>
-          {categories.map((category) => (
-            <button class="filter-button" type="button" data-filter={category} aria-pressed="false">
-              <span>{category}</span>
-              <span class="filter-count">{counts[category]}</span>
-            </button>
-          ))}
-        </div>
-        <p class="portfolio-note">
-          Cada menú se diseña para el evento. Estas son algunas de las creaciones que podemos
-          adaptar a tu mesa.
-        </p>
-      </aside>
+    <div class:list={['portfolio-layout', { 'portfolio-layout--single': !hasAside }]}>
+      {
+        hasAside && (
+          <aside
+            class="portfolio-aside reveal"
+            data-reveal
+            aria-label={site.labels.portfolioFilterAria}
+          >
+            {hasFilters && (
+              <div
+                class="filters"
+                role="group"
+                aria-label={site.labels.portfolioCategoriesAria}
+              >
+                <button
+                  class="filter-button"
+                  type="button"
+                  data-filter="all"
+                  aria-pressed="true"
+                >
+                  <span>{portfolio.allLabel}</span>
+                  <span class="filter-count">{dishes.length}</span>
+                </button>
+                {filterCategories.map((category) => (
+                  <button
+                    class="filter-button"
+                    type="button"
+                    data-filter={category}
+                    aria-pressed="false"
+                  >
+                    <span>{category}</span>
+                    <span class="filter-count">{categoryCounts[category]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            {hasNote && <p class="portfolio-note">{portfolio.note}</p>}
+          </aside>
+        )
+      }
 
       <div>
-        <div class="plate-grid" data-gallery>
-          {gallery.map((dish) => (
-            <button
-              class="plate-card"
-              type="button"
-              data-gallery-item
-              data-reveal
-              data-index={dish.index}
-              data-category={dish.category}
-              data-dish-id={dish.id}
-              data-title={dish.title}
-              data-description={dish.description}
-              data-alt={dish.alt}
-              aria-haspopup="dialog"
-              aria-label={`Ampliar ${dish.title}`}
-              style={`--span:${dish.layout.span};--ratio:${dish.layout.ratio};--i:${dish.index}`}
-            >
-              <div class="plate-media">
-                <Picture
-                  src={dish.image}
-                  formats={['avif', 'webp']}
-                  fallbackFormat="jpg"
-                  widths={[380, 640, 900]}
-                  sizes={
-                    dish.layout.span >= 6
-                      ? '(max-width: 640px) 46vw, (max-width: 900px) 46vw, 48vw'
-                      : '(max-width: 640px) 46vw, (max-width: 900px) 46vw, 28vw'
-                  }
-                  alt={dish.alt}
-                  loading="lazy"
-                  decoding="async"
-                  quality={78}
-                />
+        {
+          hasDishes ? (
+            <>
+              <div class="plate-grid" data-gallery>
+                {gallery.map((dish) => (
+                  <button
+                    class="plate-card"
+                    type="button"
+                    data-gallery-item
+                    data-reveal
+                    data-index={dish.index}
+                    data-category={dish.category}
+                    data-title={dish.title}
+                    data-description={dish.description}
+                    data-alt={dish.alt}
+                    aria-haspopup="dialog"
+                    aria-label={`${site.labels.portfolioOpen} ${dish.title}`}
+                    style={`--span:${dish.layout.span};--ratio:${dish.layout.ratio};--i:${dish.index}`}
+                  >
+                    <div class="plate-media">
+                      <Picture
+                        src={dish.image}
+                        formats={['avif', 'webp']}
+                        fallbackFormat="jpg"
+                        widths={[380, 640, 900]}
+                        sizes={
+                          dish.layout.span >= 6
+                            ? '(max-width: 640px) 46vw, (max-width: 900px) 46vw, 48vw'
+                            : '(max-width: 640px) 46vw, (max-width: 900px) 46vw, 28vw'
+                        }
+                        alt={dish.alt}
+                        loading="lazy"
+                        decoding="async"
+                        quality={78}
+                      />
+                    </div>
+                    <div class="plate-caption">
+                      <span class="plate-category">{dish.category}</span>
+                      <span class="plate-title">{dish.title}</span>
+                    </div>
+                  </button>
+                ))}
               </div>
-              <div class="plate-caption">
-                <span class="plate-category">{dish.category}</span>
-                <span class="plate-title">{dish.title}</span>
-              </div>
-            </button>
-          ))}
-        </div>
-        <p class="sr-only" aria-live="polite" data-gallery-status></p>
+              <p class="sr-only" aria-live="polite" data-gallery-status></p>
+            </>
+          ) : (
+            <p class="portfolio-empty">{portfolio.empty}</p>
+          )
+        }
       </div>
     </div>
   </div>
@@ -113,7 +142,12 @@ const counts = Object.fromEntries(
     <div class="lightbox-info">
       <div class="lightbox-top">
         <span class="lightbox-count" data-lightbox-count></span>
-        <button class="lightbox-close" type="button" aria-label="Cerrar imagen" data-lightbox-close>
+        <button
+          class="lightbox-close"
+          type="button"
+          aria-label={site.labels.lightboxClose}
+          data-lightbox-close
+        >
           <Icon name="close" size={18} />
         </button>
       </div>
@@ -125,10 +159,10 @@ const counts = Object.fromEntries(
       </div>
 
       <div class="lightbox-nav">
-        <button type="button" aria-label="Imagen anterior" data-lightbox-prev>
+        <button type="button" aria-label={site.labels.lightboxPrev} data-lightbox-prev>
           <Icon name="arrow-left" size={16} />
         </button>
-        <button type="button" aria-label="Imagen siguiente" data-lightbox-next>
+        <button type="button" aria-label={site.labels.lightboxNext} data-lightbox-next>
           <Icon name="arrow" size={16} />
         </button>
       </div>

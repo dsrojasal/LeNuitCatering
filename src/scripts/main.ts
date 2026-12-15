@@ -204,9 +204,15 @@ function updateLightbox(card: HTMLButtonElement, index: number) {
     ).padStart(2, '0')}`;
   }
 
-  if (lightboxCategory) lightboxCategory.textContent = card.dataset.category ?? '';
+  if (lightboxCategory) {
+    lightboxCategory.textContent = card.dataset.category ?? '';
+    lightboxCategory.hidden = !lightboxCategory.textContent;
+  }
   if (lightboxTitle) lightboxTitle.textContent = card.dataset.title ?? '';
-  if (lightboxDescription) lightboxDescription.textContent = card.dataset.description ?? '';
+  if (lightboxDescription) {
+    lightboxDescription.textContent = card.dataset.description ?? '';
+    lightboxDescription.hidden = !lightboxDescription.textContent;
+  }
 }
 
 function showLightbox(card: HTMLButtonElement) {
@@ -303,7 +309,9 @@ contactForm?.addEventListener('submit', (event) => {
   if (place) lines.push(`Lugar: ${place}`);
   if (message) lines.push('', `Cuéntanos: ${message}`);
 
-  const whatsappUrl = `https://wa.me/573007666642?text=${encodeURIComponent(lines.join('\n'))}`;
+  const whatsappBase =
+    contactForm.dataset.whatsapp?.split('?')[0] || 'https://wa.me/573007666642';
+  const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(lines.join('\n'))}`;
   const opened = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
   if (formStatus) {
@@ -335,12 +343,12 @@ if (hero && heroVideo && heroVideoToggle) {
   let userPaused = false;
   let loaded = false;
 
+  const pauseLabel = heroVideoToggle.dataset.pauseLabel || 'Pausar video de fondo';
+  const playLabel = heroVideoToggle.dataset.playLabel || 'Reproducir video de fondo';
+
   const setToggleState = (paused: boolean) => {
     heroVideoToggle.dataset.paused = String(paused);
-    heroVideoToggle.setAttribute(
-      'aria-label',
-      paused ? 'Reproducir video de fondo' : 'Pausar video de fondo',
-    );
+    heroVideoToggle.setAttribute('aria-label', paused ? playLabel : pauseLabel);
   };
 
   const playVideo = () => {

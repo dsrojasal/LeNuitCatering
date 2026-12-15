@@ -1,5 +1,9 @@
 ---
 import Icon from './Icon.astro';
+import Multiline from './Multiline.astro';
+import { home, site } from '../lib/content';
+
+const { hero } = home;
 ---
 
 <section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
@@ -32,24 +36,33 @@ import Icon from './Icon.astro';
     <div class="hero-top">
       <div class="hero-brand">
         <div class="hero-brandline">
-          <p class="hero-wordmark">LA NUIT</p>
+          <p class="hero-wordmark">{site.brand.wordmark}</p>
         </div>
-        <p class="hero-submark">Catering &amp; Experiences</p>
+        <p class="hero-submark">{hero.submark}</p>
       </div>
 
       <div class="hero-heading">
-        <h1 class="hero-title" id="hero-title">La noche empieza en la mesa.</h1>
-        <p class="hero-lede">
-          Catering de autor en Bogotá para bodas, celebraciones privadas y eventos de empresa.
-          Cocina de temporada, montaje cuidado y servicio impecable.
-        </p>
+        <h1 class="hero-title" id="hero-title"><Multiline text={hero.title} /></h1>
+        <p class="hero-lede">{hero.lede}</p>
       </div>
     </div>
 
-    <div class="hero-actions">
-      <a class="btn btn--gold" href="#contacto">Diseñemos tu menú</a>
-      <a class="btn btn--ghost" href="#carta">Ver la carta</a>
-    </div>
+    {
+      (hero.primaryCta.label.trim() || hero.secondaryCta.label.trim()) && (
+        <div class="hero-actions">
+          {hero.primaryCta.label.trim() && (
+            <a class="btn btn--gold" href={hero.primaryCta.href}>
+              {hero.primaryCta.label}
+            </a>
+          )}
+          {hero.secondaryCta.label.trim() && (
+            <a class="btn btn--ghost" href={hero.secondaryCta.href}>
+              {hero.secondaryCta.label}
+            </a>
+          )}
+        </div>
+      )
+    }
   </div>
 
   <button
@@ -57,16 +70,17 @@ import Icon from './Icon.astro';
     type="button"
     data-hero-video-toggle
     data-paused="false"
-    aria-label="Pausar video de fondo"
+    data-pause-label={site.labels.videoPause}
+    data-play-label={site.labels.videoPlay}
+    aria-label={site.labels.videoPause}
     hidden
   >
     <Icon name="pause" size={14} class="icon-pause" />
     <Icon name="play" size={14} class="icon-play" />
   </button>
-
   <div class="hero-footer shell">
-    <p>Bogotá, Colombia</p>
-    <p>Bodas, celebraciones privadas y eventos de empresa</p>
-    <a class="scroll-cue" href="#sobre">Desliza <span aria-hidden="true"></span></a>
+    <p>{hero.footerLocation}</p>
+    <p>{hero.footerTagline}</p>
+    <a class="scroll-cue" href="#sobre">{hero.scrollCue} <span aria-hidden="true"></span></a>
   </div>
 </section>

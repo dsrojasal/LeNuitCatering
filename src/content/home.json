@@ -1,0 +1,149 @@
+{
+  "hero": {
+    "submark": "Catering & Experiences",
+    "title": "La noche empieza en la mesa.",
+    "lede": "Catering de autor en Bogotá para bodas, celebraciones privadas y eventos de empresa. Cocina de temporada, montaje cuidado y servicio impecable.",
+    "primaryCta": {
+      "label": "Diseñemos tu menú",
+      "href": "#contacto"
+    },
+    "secondaryCta": {
+      "label": "Ver la carta",
+      "href": "#carta"
+    },
+    "footerLocation": "Bogotá, Colombia",
+    "footerTagline": "Bodas, celebraciones privadas y eventos de empresa",
+    "scrollCue": "Desliza"
+  },
+  "about": {
+    "title": "Detrás de\nLa Nuit",
+    "paragraphs": [
+      "Soy Luna Moreno, chef y creadora de La Nuit Catering. Estudié gastronomía con la convicción de que la comida puede ir más allá del sabor: puede transmitir amor, arte y conexión.",
+      "En cada evento combino técnicas de alta cocina con una presentación artística y sensorial. Diseñamos menús para bodas, cumpleaños, empresas y celebraciones privadas, cuidando desde la ambientación hasta la última presentación de los platos."
+    ],
+    "quote": "“La gastronomía también puede ser un lenguaje del alma: cada plato, cada aroma y cada textura cuenta algo.”",
+    "quoteCaption": "Luna Moreno, chef y fundadora",
+    "portraitName": "Luna Moreno",
+    "portraitRole": "Chef y fundadora",
+    "portraitAlt": "Luna Moreno, chef y fundadora de La Nuit Catering"
+  },
+  "portfolio": {
+    "title": "La carta",
+    "lede": "Platos que salieron de nuestra cocina y llegaron a una mesa. Una selección de entradas, fuertes, postres y pequeños bocados para imaginar tu propio evento.",
+    "note": "Cada menú se diseña para el evento. Estas son algunas de las creaciones que podemos adaptar a tu mesa.",
+    "allLabel": "Todo",
+    "empty": "Pronto compartiremos nuevos platos."
+  },
+  "services": {
+    "title": "Lo que\npodemos servir",
+    "lede": "La misma cocina, el mismo cuidado y una puesta en escena distinta para cada tipo de celebración. Tú eliges el lugar; nosotros llevamos la mesa.",
+    "cta": {
+      "label": "Cuéntanos tu evento",
+      "href": "#contacto"
+    },
+    "items": [
+      {
+        "title": "Bodas y celebraciones",
+        "description": "Un menú pensado para el día que estabas imaginando: desde la recepción hasta el último café."
+      },
+      {
+        "title": "Eventos corporativos",
+        "description": "Desayunos, almuerzos y recepciones con montaje impecable y un servicio que no interrumpe."
+      },
+      {
+        "title": "Cumpleaños y fiestas privadas",
+        "description": "Una mesa generosa, hecha a la medida de tus invitados, tu casa y tu forma de celebrar."
+      },
+      {
+        "title": "Chef a domicilio",
+        "description": "La experiencia de una cena de autor sin salir de casa, con cocina y servicio incluidos."
+      },
+      {
+        "title": "Asesoría y planificación",
+        "description": "Te ayudamos a ordenar el menú, los tiempos y los detalles para que disfrutes tu propio evento."
+      },
+      {
+        "title": "Menús especiales",
+        "description": "Opciones vegetarianas, veganas, sin gluten y adaptaciones para necesidades alimentarias."
+      }
+    ]
+  },
+  "process": {
+    "title": "Así se cocina\nuna noche",
+    "lede": "Un evento no empieza cuando llegan los invitados. Empieza con una conversación, un menú posible y una mesa que se piensa antes de servirla.",
+    "trackAria": "Etapas del servicio",
+    "items": [
+      {
+        "number": "01",
+        "title": "Conversamos",
+        "description": "Nos cuentas qué celebras, cuántos invitados esperas y qué te gustaría que sintieran al sentarse a la mesa."
+      },
+      {
+        "number": "02",
+        "title": "Diseñamos el menú",
+        "description": "Armamos una propuesta a tu medida, con tiempos, restricciones alimentarias y un montaje que converse con el lugar."
+      },
+      {
+        "number": "03",
+        "title": "Montamos",
+        "description": "Llegamos con la cocina, la vajilla y el equipo necesario para que todo esté listo antes de recibir a tus invitados."
+      },
+      {
+        "number": "04",
+        "title": "Servimos",
+        "description": "Cuidamos el ritmo de la noche, la temperatura de cada plato y cada detalle del servicio hasta la sobremesa."
+      }
+    ]
+  },
+  "contact": {
+    "title": "¿Qué vamos\na celebrar?",
+    "lede": "Cuéntanos la fecha, el lugar y lo que tienes en mente. Te responderemos con una propuesta de menú pensada para tu evento.",
+    "whatsappNote": "Escríbenos por WhatsApp",
+    "instagramNote": "Nuestro trabajo reciente",
+    "formTitle": "Hablemos de tu evento",
+    "formIntro": "Los campos marcados con * son necesarios para poder responderte.",
+    "form": {
+      "name": {
+        "label": "Nombre *",
+        "placeholder": "Tu nombre"
+      },
+      "phone": {
+        "label": "Teléfono *",
+        "placeholder": "+57 300 000 0000"
+      },
+      "event": {
+        "label": "Tipo de evento *",
+        "placeholder": "Elige una opción",
+        "options": [
+          "Boda",
+          "Celebración privada",
+          "Evento corporativo",
+          "Cumpleaños",
+          "Chef a domicilio",
+          "Otro"
+        ]
+      },
+      "date": {
+        "label": "Fecha aproximada"
+      },
+      "guests": {
+        "label": "Número de invitados",
+        "placeholder": "Ej. 80"
+      },
+      "place": {
+        "label": "Lugar del evento",
+        "placeholder": "Bogotá, salón, casa..."
+      },
+      "message": {
+        "label": "Cuéntanos sobre tu evento *",
+        "placeholder": "Qué te gustaría servir, restricciones alimentarias, estilo de la celebración..."
+      }
+    },
+    "submit": "Enviar por WhatsApp",
+    "note": "Al enviar se abrirá WhatsApp con tu mensaje listo para enviar. Esta página no guarda tus datos. También puedes escribirnos directamente a",
+    "noteLink": "WhatsApp"
+  },
+  "footer": {
+    "description": "Catering de autor en Bogotá. Cocina de temporada, montaje cuidado y una mesa que se recuerda."
+  }
+}

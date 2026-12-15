@@ -1,96 +1,104 @@
 ---
-import { site } from '../data/config';
 import Icon from './Icon.astro';
+import Multiline from './Multiline.astro';
+import { home, site } from '../lib/content';
+
+const { contact } = home;
+const { form } = contact;
 ---
 
 <section class="section contact" id="contacto" aria-labelledby="contact-title">
   <div class="shell contact-layout">
     <div class="reveal" data-reveal>
-      <h2 class="contact-title" id="contact-title">¿Qué vamos<br />a celebrar?</h2>
-      <p class="contact-lede">
-        Cuéntanos la fecha, el lugar y lo que tienes en mente. Te responderemos con una propuesta
-        de menú pensada para tu evento.
-      </p>
+      <h2 class="contact-title" id="contact-title"><Multiline text={contact.title} /></h2>
+      {contact.lede.trim() && <p class="contact-lede">{contact.lede}</p>}
 
       <div class="contact-details">
         <div class="contact-detail">
           <Icon name="whatsapp" size={19} />
           <span>
-            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-              {site.phoneDisplay}
+            <a href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer">
+              {site.contact.phoneDisplay}
             </a>
-            <br />
-            Escríbenos por WhatsApp
+            {
+              contact.whatsappNote.trim() && (
+                <>
+                  <br />
+                  {contact.whatsappNote}
+                </>
+              )
+            }
           </span>
         </div>
         <div class="contact-detail">
           <Icon name="instagram" size={19} />
           <span>
-            <a href={site.instagram} target="_blank" rel="noopener noreferrer">
-              {site.instagramLabel}
+            <a href={site.contact.instagram} target="_blank" rel="noopener noreferrer">
+              {site.contact.instagramLabel}
             </a>
-            <br />
-            Nuestro trabajo reciente
+            {
+              contact.instagramNote.trim() && (
+                <>
+                  <br />
+                  {contact.instagramNote}
+                </>
+              )
+            }
           </span>
         </div>
         <div class="contact-detail">
           <Icon name="pin" size={19} />
-          <span>{site.location}</span>
+          <span>{site.contact.location}</span>
         </div>
         <div class="contact-detail">
           <Icon name="clock" size={19} />
-          <span>{site.hours}</span>
+          <span>{site.contact.hours}</span>
         </div>
       </div>
     </div>
 
     <div class="contact-form-wrap reveal" data-reveal>
-      <h3 class="form-title">Hablemos de tu evento</h3>
-      <p class="form-intro">Los campos marcados con * son necesarios para poder responderte.</p>
+      <h3 class="form-title">{contact.formTitle}</h3>
+      {contact.formIntro.trim() && <p class="form-intro">{contact.formIntro}</p>}
 
-      <form class="contact-form" data-contact-form>
+      <form class="contact-form" data-contact-form data-whatsapp={site.contact.whatsapp}>
         <div class="form-grid">
           <div class="field">
-            <label for="nombre">Nombre *</label>
+            <label for="nombre">{form.name.label}</label>
             <input
               id="nombre"
               name="nombre"
               type="text"
               autocomplete="name"
-              placeholder="Tu nombre"
+              placeholder={form.name.placeholder}
               required
             />
           </div>
           <div class="field">
-            <label for="telefono">Teléfono *</label>
+            <label for="telefono">{form.phone.label}</label>
             <input
               id="telefono"
               name="telefono"
               type="tel"
               autocomplete="tel"
               inputmode="tel"
-              placeholder="+57 300 000 0000"
+              placeholder={form.phone.placeholder}
               required
             />
           </div>
           <div class="field">
-            <label for="evento">Tipo de evento *</label>
+            <label for="evento">{form.event.label}</label>
             <select id="evento" name="evento" required>
-              <option value="" selected disabled>Elige una opción</option>
-              <option>Boda</option>
-              <option>Celebración privada</option>
-              <option>Evento corporativo</option>
-              <option>Cumpleaños</option>
-              <option>Chef a domicilio</option>
-              <option>Otro</option>
+              <option value="" selected disabled>{form.event.placeholder}</option>
+              {form.event.options.map((option) => <option>{option}</option>)}
             </select>
           </div>
           <div class="field">
-            <label for="fecha">Fecha aproximada</label>
+            <label for="fecha">{form.date.label}</label>
             <input id="fecha" name="fecha" type="date" />
           </div>
           <div class="field">
-            <label for="invitados">Número de invitados</label>
+            <label for="invitados">{form.guests.label}</label>
             <input
               id="invitados"
               name="invitados"
@@ -98,32 +106,49 @@ import Icon from './Icon.astro';
               min="1"
               step="1"
               inputmode="numeric"
-              placeholder="Ej. 80"
+              placeholder={form.guests.placeholder}
             />
           </div>
           <div class="field">
-            <label for="lugar">Lugar del evento</label>
-            <input id="lugar" name="lugar" type="text" placeholder="Bogotá, salón, casa..." />
+            <label for="lugar">{form.place.label}</label>
+            <input
+              id="lugar"
+              name="lugar"
+              type="text"
+              placeholder={form.place.placeholder}
+            />
           </div>
           <div class="field field--full">
-            <label for="mensaje">Cuéntanos sobre tu evento *</label>
+            <label for="mensaje">{form.message.label}</label>
             <textarea
               id="mensaje"
               name="mensaje"
               rows="4"
-              placeholder="Qué te gustaría servir, restricciones alimentarias, estilo de la celebración..."
+              placeholder={form.message.placeholder}
               required
             ></textarea>
           </div>
         </div>
 
-        <button class="btn btn--gold form-submit" type="submit">Enviar por WhatsApp</button>
+        <button class="btn btn--gold form-submit" type="submit">{contact.submit}</button>
         <p class="form-status" role="status" aria-live="polite" data-form-status></p>
-        <p class="form-note">
-          Al enviar se abrirá WhatsApp con tu mensaje listo para enviar. Esta página no guarda tus
-          datos. También puedes escribirnos directamente a
-          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
-        </p>
+        {
+          contact.note.trim() && (
+            <p class="form-note">
+              {contact.note}{' '}
+              {contact.noteLink.trim() && (
+                <a
+                  href={site.contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {contact.noteLink}
+                </a>
+              )}
+              .
+            </p>
+          )
+        }
       </form>
     </div>
   </div>

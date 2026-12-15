@@ -1,0 +1,71 @@
+{
+  "name": "La Nuit Catering",
+  "domain": "https://lenuitcatering.com",
+  "seo": {
+    "title": "La Nuit Catering | Catering de autor en Bogotá",
+    "description": "Catering de autor en Bogotá para bodas, celebraciones privadas y eventos de empresa. Cocina de temporada, montaje cuidado y servicio impecable."
+  },
+  "contact": {
+    "phoneDisplay": "+57 300 766 6642",
+    "phoneHref": "tel:+573007666642",
+    "whatsapp": "https://wa.me/573007666642",
+    "instagram": "https://www.instagram.com/lenuitcatering_?igsh=MXY2anh6NGlnbTBiZQ==",
+    "instagramLabel": "@lenuitcatering_",
+    "location": "Bogotá, Colombia",
+    "hours": "Lunes a sábado, 9:00 a 19:00"
+  },
+  "brand": {
+    "wordmark": "LA NUIT",
+    "tagline": "Catering & experiences",
+    "creditName": "Daniel Santiago Rojas",
+    "creditUrl": "https://github.com/dsrojasal"
+  },
+  "nav": [
+    {
+      "label": "La carta",
+      "href": "#carta"
+    },
+    {
+      "label": "Sobre Luna",
+      "href": "#sobre"
+    },
+    {
+      "label": "Experiencias",
+      "href": "#experiencias"
+    },
+    {
+      "label": "Cómo trabajamos",
+      "href": "#proceso"
+    },
+    {
+      "label": "Contacto",
+      "href": "#contacto"
+    }
+  ],
+  "cta": {
+    "label": "Cuéntanos tu evento",
+    "href": "#contacto"
+  },
+  "labels": {
+    "skipToContent": "Saltar al contenido",
+    "brandHomeAria": "La Nuit Catering, ir al inicio",
+    "menuOpen": "Abrir menú",
+    "menuClose": "Cerrar menú",
+    "videoPause": "Pausar video de fondo",
+    "videoPlay": "Reproducir video de fondo",
+    "portfolioFilterAria": "Filtrar la carta",
+    "portfolioCategoriesAria": "Categorías de platos",
+    "portfolioOpen": "Ampliar",
+    "lightboxClose": "Cerrar imagen",
+    "lightboxPrev": "Imagen anterior",
+    "lightboxNext": "Imagen siguiente",
+    "footerExplore": "Explora",
+    "footerContact": "Hablemos",
+    "footerNavAria": "Navegación del pie de página",
+    "footerContactAria": "Datos de contacto",
+    "footerRights": "Todos los derechos reservados.",
+    "footerCredit": "Creado por",
+    "instagramAria": "Instagram de La Nuit Catering",
+    "whatsappAria": "WhatsApp de La Nuit Catering"
+  }
+}

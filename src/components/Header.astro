@@ -1,34 +1,36 @@
 ---
 import BrandMark from './BrandMark.astro';
-import { site } from '../data/config';
 import Icon from './Icon.astro';
+import { site } from '../lib/content';
 ---
 
 <header class="site-header" id="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="#inicio" aria-label="La Nuit Catering, ir al inicio">
+    <a class="brand" href="#inicio" aria-label={site.labels.brandHomeAria}>
       <span class="brand-mark">
         <BrandMark size={48} />
       </span>
       <span>
-        <span class="brand-name">LA NUIT</span>
-        <span class="brand-tagline">Catering &amp; experiences</span>
+        <span class="brand-name">{site.brand.wordmark}</span>
+        <span class="brand-tagline">{site.brand.tagline}</span>
       </span>
     </a>
 
     <nav class="main-nav" aria-label="Navegación principal">
-      <a class="nav-link" href="#carta">La carta</a>
-      <a class="nav-link" href="#sobre">Sobre Luna</a>
-      <a class="nav-link" href="#experiencias">Experiencias</a>
-      <a class="nav-link" href="#proceso">Cómo trabajamos</a>
-      <a class="nav-link" href="#contacto">Contacto</a>
-      <a class="header-cta" href="#contacto">Cuéntanos tu evento</a>
+      {
+        site.nav.map((item) => (
+          <a class="nav-link" href={item.href}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a class="header-cta" href={site.cta.href}>{site.cta.label}</a>
     </nav>
 
     <button
       class="menu-toggle"
       type="button"
-      aria-label="Abrir menú"
+      aria-label={site.labels.menuOpen}
       aria-controls="mobile-menu"
       aria-expanded="false"
       data-menu-open
@@ -46,28 +48,35 @@ import Icon from './Icon.astro';
           <BrandMark size={40} />
         </span>
         <span>
-          <span class="brand-name">LA NUIT</span>
-          <span class="brand-tagline">Catering &amp; experiences</span>
+          <span class="brand-name">{site.brand.wordmark}</span>
+          <span class="brand-tagline">{site.brand.tagline}</span>
         </span>
       </a>
-      <button class="mobile-menu-close" type="button" aria-label="Cerrar menú" data-menu-close>
+      <button
+        class="mobile-menu-close"
+        type="button"
+        aria-label={site.labels.menuClose}
+        data-menu-close
+      >
         <Icon name="close" size={19} />
       </button>
     </div>
 
     <nav class="mobile-nav" aria-label="Navegación móvil">
-      <a href="#carta" data-menu-close>La carta</a>
-      <a href="#sobre" data-menu-close>Sobre Luna</a>
-      <a href="#experiencias" data-menu-close>Experiencias</a>
-      <a href="#proceso" data-menu-close>Cómo trabajamos</a>
-      <a href="#contacto" data-menu-close>Contacto</a>
+      {
+        site.nav.map((item) => (
+          <a href={item.href} data-menu-close>
+            {item.label}
+          </a>
+        ))
+      }
     </nav>
 
     <div class="mobile-menu-footer">
-      <a class="link-line" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-        {site.phoneDisplay}
+      <a class="link-line" href={site.contact.whatsapp} target="_blank" rel="noopener noreferrer">
+        {site.contact.phoneDisplay}
       </a>
-      <a class="btn btn--gold" href="#contacto" data-menu-close>Cuéntanos tu evento</a>
+      <a class="btn btn--gold" href={site.cta.href} data-menu-close>{site.cta.label}</a>
     </div>
   </div>
 </dialog>
