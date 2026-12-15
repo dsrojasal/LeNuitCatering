@@ -1,0 +1,21 @@
+{
+  "name": "La Nuit Catering",
+  "short_name": "La Nuit",
+  "description": "Catering de autor en Bogotá para bodas, celebraciones privadas y eventos de empresa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F1EBDD",
+  "theme_color": "#203C2D",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

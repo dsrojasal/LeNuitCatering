@@ -1,0 +1,129 @@
+---
+import '../styles/global.css';
+import { site } from '../data/config';
+
+type Props = {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+};
+
+const {
+  title = 'La Nuit Catering | Catering de autor en Bogotá',
+  description = site.description,
+  image = '/og-image.jpg',
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, site.domain).toString();
+const socialImage = new URL(image, site.domain).toString();
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FoodEstablishment',
+  name: site.name,
+  description,
+  url: site.domain,
+  telephone: '+57 300 766 6642',
+  image: socialImage,
+  logo: new URL('/icons/icon-512.png', site.domain).toString(),
+  servesCuisine: ['Cocina de autor', 'Cocina colombiana contemporánea'],
+  areaServed: {
+    '@type': 'City',
+    name: 'Bogotá',
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Bogotá',
+    addressCountry: 'CO',
+  },
+  sameAs: [site.instagram],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicios de catering',
+    itemListElement: [
+      'Bodas y celebraciones',
+      'Eventos corporativos',
+      'Cumpleaños y fiestas privadas',
+      'Chef a domicilio',
+      'Asesoría y planificación',
+      'Menús especiales',
+    ].map((name) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name,
+      },
+    })),
+  },
+};
+---
+
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#203C2D" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          if (window.__lnReady) return;
+          document.querySelectorAll('[data-reveal], .plate-card').forEach(function (element) {
+            element.classList.add('is-inview');
+          });
+        }, 2500);
+      });
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Daniel Santiago Rojas" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="LA NUIT Catering & Experiences" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link
+      rel="preload"
+      href="/fonts/cormorant-garamond-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/montserrat-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="page-grain" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>

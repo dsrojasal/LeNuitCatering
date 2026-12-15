@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import chef from '../assets/brand/chef.png';
+---
+
+<section class="section about" id="sobre" aria-labelledby="about-title">
+  <div class="shell about-layout">
+    <div class="about-copy reveal" data-reveal>
+      <h2 class="about-title" id="about-title">Detrás de<br />La Nuit</h2>
+      <p class="about-lede">
+        Soy Luna Moreno, chef y creadora de La Nuit Catering. Estudié gastronomía con la convicción
+        de que la comida puede ir más allá del sabor: puede transmitir amor, arte y conexión.
+      </p>
+      <p class="about-lede">
+        En cada evento combino técnicas de alta cocina con una presentación artística y sensorial.
+        Diseñamos menús para bodas, cumpleaños, empresas y celebraciones privadas, cuidando desde
+        la ambientación hasta la última presentación de los platos.
+      </p>
+
+      <figure class="about-quote">
+        <blockquote>
+          “La gastronomía también puede ser un lenguaje del alma: cada plato, cada aroma y cada
+          textura cuenta algo.”
+        </blockquote>
+        <figcaption>Luna Moreno, chef y fundadora</figcaption>
+      </figure>
+    </div>
+
+    <figure class="reveal" data-reveal>
+      <div class="portrait-stage">
+        <Image
+          class="portrait-image"
+          src={chef}
+          widths={[360, 540, 720]}
+          sizes="(max-width: 900px) 70vw, 34vw"
+          alt="Luna Moreno, chef y fundadora de La Nuit Catering"
+          loading="lazy"
+          decoding="async"
+          quality={88}
+        />
+        <figcaption class="portrait-caption">
+          <strong>Luna Moreno</strong>
+          Chef y fundadora
+        </figcaption>
+      </div>
+    </figure>
+  </div>
+</section>

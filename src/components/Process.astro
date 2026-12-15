@@ -1,0 +1,25 @@
+---
+import { processSteps } from '../data/site';
+---
+
+<section class="section process" id="proceso" aria-labelledby="process-title">
+  <div class="shell">
+    <div class="process-head reveal" data-reveal>
+      <h2 class="section-title" id="process-title">Así se cocina<br />una noche</h2>
+      <p class="section-lede">
+        Un evento no empieza cuando llegan los invitados. Empieza con una conversación, un menú
+        posible y una mesa que se piensa antes de servirla.
+      </p>
+    </div>
+
+    <ol class="process-track" aria-label="Etapas del servicio">
+      {processSteps.map((step) => (
+        <li class="process-step">
+          <span class="process-number">{step.number}</span>
+          <h3>{step.title}</h3>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

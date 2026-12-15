@@ -1,0 +1,25 @@
+---
+import { services } from '../data/site';
+---
+
+<section class="section services" id="experiencias" aria-labelledby="services-title">
+  <div class="shell services-layout">
+    <div class="services-intro reveal" data-reveal>
+      <h2 class="section-title" id="services-title">Lo que<br />podemos servir</h2>
+      <p class="section-lede">
+        La misma cocina, el mismo cuidado y una puesta en escena distinta para cada tipo de
+        celebración. Tú eliges el lugar; nosotros llevamos la mesa.
+      </p>
+      <a class="btn btn--ghost" href="#contacto">Cuéntanos tu evento</a>
+    </div>
+
+    <div class="service-list">
+      {services.map((service) => (
+        <article class="service-row reveal" data-reveal>
+          <h3 class="service-title">{service.title}</h3>
+          <p class="service-description">{service.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

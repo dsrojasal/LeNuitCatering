@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Portfolio from '../components/Portfolio.astro';
+import Services from '../components/Services.astro';
+import Process from '../components/Process.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout>
+  <div id="top-sentinel" aria-hidden="true"></div>
+  <Header />
+  <main id="contenido">
+    <Hero />
+    <About />
+    <Portfolio />
+    <Services />
+    <Process />
+    <Contact />
+  </main>
+  <Footer />
+  <script>
+    import '../scripts/main';
+  </script>
+</BaseLayout>

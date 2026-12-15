@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/brand/logo.png';
+import { site } from '../data/config';
+import Icon from './Icon.astro';
+---
+
+<header class="site-header" id="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#inicio" aria-label="La Nuit Catering, ir al inicio">
+      <span class="brand-mark">
+        <Image src={logo} alt="" width={64} height={64} loading="eager" decoding="async" />
+      </span>
+      <span>
+        <span class="brand-name">LA NUIT</span>
+        <span class="brand-tagline">Catering &amp; experiences</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a class="nav-link" href="#carta">La carta</a>
+      <a class="nav-link" href="#sobre">Sobre Luna</a>
+      <a class="nav-link" href="#experiencias">Experiencias</a>
+      <a class="nav-link" href="#proceso">Cómo trabajamos</a>
+      <a class="nav-link" href="#contacto">Contacto</a>
+      <a class="header-cta" href="#contacto">Cuéntanos tu evento</a>
+    </nav>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Abrir menú"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      data-menu-open
+    >
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Menú de navegación">
+  <div class="mobile-menu-inner">
+    <div class="mobile-menu-top">
+      <a class="brand" href="#inicio" data-menu-close>
+        <span class="brand-mark">
+          <Image src={logo} alt="" width={64} height={64} loading="lazy" decoding="async" />
+        </span>
+        <span>
+          <span class="brand-name">LA NUIT</span>
+          <span class="brand-tagline">Catering &amp; experiences</span>
+        </span>
+      </a>
+      <button class="mobile-menu-close" type="button" aria-label="Cerrar menú" data-menu-close>
+        <Icon name="close" size={19} />
+      </button>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Navegación móvil">
+      <a href="#carta" data-menu-close>La carta</a>
+      <a href="#sobre" data-menu-close>Sobre Luna</a>
+      <a href="#experiencias" data-menu-close>Experiencias</a>
+      <a href="#proceso" data-menu-close>Cómo trabajamos</a>
+      <a href="#contacto" data-menu-close>Contacto</a>
+    </nav>
+
+    <div class="mobile-menu-footer">
+      <a class="link-line" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+        {site.phoneDisplay}
+      </a>
+      <a class="btn btn--gold" href="#contacto" data-menu-close>Cuéntanos tu evento</a>
+    </div>
+  </div>
+</dialog>

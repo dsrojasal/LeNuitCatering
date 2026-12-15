@@ -1,0 +1,75 @@
+---
+import { site } from '../data/config';
+import Icon from './Icon.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <p class="brand-name">LA NUIT</p>
+        <p>
+          Catering de autor en Bogotá. Cocina de temporada, montaje cuidado y una mesa que se
+          recuerda.
+        </p>
+        <div class="footer-social">
+          <a
+            class="social-button"
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram de La Nuit Catering"
+          >
+            <Icon name="instagram" size={18} />
+          </a>
+          <a
+            class="social-button"
+            href={site.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp de La Nuit Catering"
+          >
+            <Icon name="whatsapp" size={18} />
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <p class="footer-heading">Explora</p>
+        <nav class="footer-nav" aria-label="Navegación del pie de página">
+          <a href="#carta">La carta</a>
+          <a href="#sobre">Sobre Luna</a>
+          <a href="#experiencias">Experiencias</a>
+          <a href="#proceso">Cómo trabajamos</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+      </div>
+
+      <div>
+        <p class="footer-heading">Hablemos</p>
+        <nav class="footer-nav" aria-label="Datos de contacto">
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">{site.phoneDisplay}</a>
+          <a href={site.instagram} target="_blank" rel="noopener noreferrer">{site.instagramLabel}</a>
+          <span>{site.location}</span>
+          <span>{site.hours}</span>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer-wordmark" aria-hidden="true">
+      <span>LA NUIT</span>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} La Nuit Catering. Todos los derechos reservados.</p>
+      <p class="footer-credit">
+        Creado por
+        <a href="https://github.com/dsrojasal" target="_blank" rel="noopener noreferrer">
+          Daniel Santiago Rojas
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

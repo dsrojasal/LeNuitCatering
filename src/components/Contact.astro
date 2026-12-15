@@ -1,0 +1,130 @@
+---
+import { site } from '../data/config';
+import Icon from './Icon.astro';
+---
+
+<section class="section contact" id="contacto" aria-labelledby="contact-title">
+  <div class="shell contact-layout">
+    <div class="reveal" data-reveal>
+      <h2 class="contact-title" id="contact-title">¿Qué vamos<br />a celebrar?</h2>
+      <p class="contact-lede">
+        Cuéntanos la fecha, el lugar y lo que tienes en mente. Te responderemos con una propuesta
+        de menú pensada para tu evento.
+      </p>
+
+      <div class="contact-details">
+        <div class="contact-detail">
+          <Icon name="whatsapp" size={19} />
+          <span>
+            <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+              {site.phoneDisplay}
+            </a>
+            <br />
+            Escríbenos por WhatsApp
+          </span>
+        </div>
+        <div class="contact-detail">
+          <Icon name="instagram" size={19} />
+          <span>
+            <a href={site.instagram} target="_blank" rel="noopener noreferrer">
+              {site.instagramLabel}
+            </a>
+            <br />
+            Nuestro trabajo reciente
+          </span>
+        </div>
+        <div class="contact-detail">
+          <Icon name="pin" size={19} />
+          <span>{site.location}</span>
+        </div>
+        <div class="contact-detail">
+          <Icon name="clock" size={19} />
+          <span>{site.hours}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap reveal" data-reveal>
+      <h3 class="form-title">Hablemos de tu evento</h3>
+      <p class="form-intro">Los campos marcados con * son necesarios para poder responderte.</p>
+
+      <form class="contact-form" data-contact-form>
+        <div class="form-grid">
+          <div class="field">
+            <label for="nombre">Nombre *</label>
+            <input
+              id="nombre"
+              name="nombre"
+              type="text"
+              autocomplete="name"
+              placeholder="Tu nombre"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="telefono">Teléfono *</label>
+            <input
+              id="telefono"
+              name="telefono"
+              type="tel"
+              autocomplete="tel"
+              inputmode="tel"
+              placeholder="+57 300 000 0000"
+              required
+            />
+          </div>
+          <div class="field">
+            <label for="evento">Tipo de evento *</label>
+            <select id="evento" name="evento" required>
+              <option value="" selected disabled>Elige una opción</option>
+              <option>Boda</option>
+              <option>Celebración privada</option>
+              <option>Evento corporativo</option>
+              <option>Cumpleaños</option>
+              <option>Chef a domicilio</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fecha">Fecha aproximada</label>
+            <input id="fecha" name="fecha" type="date" />
+          </div>
+          <div class="field">
+            <label for="invitados">Número de invitados</label>
+            <input
+              id="invitados"
+              name="invitados"
+              type="number"
+              min="1"
+              step="1"
+              inputmode="numeric"
+              placeholder="Ej. 80"
+            />
+          </div>
+          <div class="field">
+            <label for="lugar">Lugar del evento</label>
+            <input id="lugar" name="lugar" type="text" placeholder="Bogotá, salón, casa..." />
+          </div>
+          <div class="field field--full">
+            <label for="mensaje">Cuéntanos sobre tu evento *</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="4"
+              placeholder="Qué te gustaría servir, restricciones alimentarias, estilo de la celebración..."
+              required
+            ></textarea>
+          </div>
+        </div>
+
+        <button class="btn btn--gold form-submit" type="submit">Enviar por WhatsApp</button>
+        <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+        <p class="form-note">
+          Al enviar se abrirá WhatsApp con tu mensaje listo para enviar. Esta página no guarda tus
+          datos. También puedes escribirnos directamente a
+          <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>.
+        </p>
+      </form>
+    </div>
+  </div>
+</section>
