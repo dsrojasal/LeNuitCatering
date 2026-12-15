@@ -43,7 +43,7 @@
     },
     "items": [
       {
-        "title": "Bodas y celebraciones",
+        "title": "Celebraciones",
         "description": "Un menú pensado para el día que estabas imaginando: desde la recepción hasta el último café."
       },
       {
@@ -116,7 +116,6 @@
         "label": "Tipo de evento *",
         "placeholder": "Elige una opción",
         "options": [
-          "Boda",
           "Celebración privada",
           "Evento corporativo",
           "Cumpleaños",
