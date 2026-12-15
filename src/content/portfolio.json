@@ -169,6 +169,69 @@
       "description": "Chocolate amargo montado a mano, con una presentación sobria y precisa.",
       "image": "/src/assets/portfolio/img5.jpg",
       "alt": "Mousse de chocolate amargo de La Nuit Catering"
+    },
+    {
+      "title": "Estación de pasabocas",
+      "category": "Estaciones",
+      "description": "Diseñamos estaciones de pasabocas con una selección de preparaciones dulces y saladas, cuidadosamente elaboradas y presentadas para acompañar tus eventos con sabor, creatividad y elegancia.",
+      "image": "/src/assets/portfolio/imagen111.jpeg",
+      "alt": "pasabocas con una selección de preparaciones dulces y saladas, cuidadosamente elaboradas y presentadas para acompañar tus eventos con sabor, creatividad y elegancia de La Nuit Catering"
+    },
+    {
+      "title": "Estación de ensaladas ",
+      "category": "Estaciones",
+      "description": "Una propuesta fresca y versátil que combina variedad de vegetales, ingredientes seleccionados y acompañamientos para crear ensaladas llenas de color, sabor y frescura. Diseñamos cada estación para ofrecer una experiencia equilibrada y deliciosa.",
+      "image": "/src/assets/portfolio/imagen112.jpeg",
+      "alt": "Una estación de ensaladas frescas con vegetales seleccionados, ingredientes variados y deliciosos acompañamientos para crear combinaciones llenas de color, sabor y frescura de La Nuit Catering"
+    },
+    {
+      "title": "Estación de pasabocas  ",
+      "category": "Estaciones",
+      "description": "Mesa de pasabocas para tus eventos corporativos",
+      "image": "/src/assets/portfolio/imagen113.jpeg",
+      "alt": "Mesa de pasabocas para tus eventos corporativosde La Nuit Catering"
+    },
+    {
+      "title": "Postres al plato ",
+      "category": "Postres",
+      "description": "Cheesecake de frutos rojos en una cama de oreo",
+      "image": "/src/assets/portfolio/imagen114.jpeg",
+      "alt": "Cheesecake de frutos rojos en una cama de oreo de La Nuit Catering"
+    },
+    {
+      "title": "Bocados dulces",
+      "category": "Postres",
+      "description": "Mousse de maracuyá en una cama de torta de chocolate.",
+      "image": "/src/assets/portfolio/imagen115.jpeg",
+      "alt": "Mousse de maracuyá en una cama de torta de chocolate de La Nuit Catering."
+    },
+    {
+      "title": "Ideal para tu mesa dulce ",
+      "category": "Postres",
+      "description": "Pavlova rellena de crema batida con guanábana",
+      "image": "/src/assets/portfolio/imagen16.jpeg",
+      "alt": "Pavlova rellena de crema batida con guanábana de La Nuit Catering"
+    },
+    {
+      "title": "Mini milhojas",
+      "category": "Postres",
+      "description": "Masa filo crocante con relleno de arequipe, y crumble de nueces",
+      "image": "/src/assets/portfolio/imagen116.jpeg",
+      "alt": "Masa filo crocante con relleno de arequipe, y crumble de nueces de La Nuit Catering"
+    },
+    {
+      "title": "Bebidas de autor",
+      "category": "Bebidas",
+      "description": "Sorbete de mora con lulo, con pequeños trozos de fruta",
+      "image": "/src/assets/portfolio/imagen117.jpeg",
+      "alt": "Sorbete de mora con lulo, con pequeños trozos de frutade La Nuit Catering"
+    },
+    {
+      "title": "A la mesa ",
+      "category": "Fuerte",
+      "description": "Cordón blue bañado en salsa de champiñones con queso azul y reducción de remolacha acompañado de espárragos salteados en mantequilla",
+      "image": "/src/assets/portfolio/imagen118.jpeg",
+      "alt": "Cordón blue bañado en salsa de champiñones con queso azul y reducción de remolacha acompañado de espárragos salteados en mantequilla de La Nuit Catering"
     }
   ]
 }
