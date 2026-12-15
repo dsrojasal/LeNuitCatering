@@ -11,7 +11,9 @@ type IconName =
   | 'menu'
   | 'mail'
   | 'github'
-  | 'linkedin';
+  | 'linkedin'
+  | 'pause'
+  | 'play';
 
 type Props = {
   name: IconName;
@@ -77,4 +79,6 @@ const { name, size = 20, class: className = '' } = Astro.props;
       <path d="M8 10.5V17M8 7.3v.1M12 17v-3.7c0-1.4.8-2.3 2-2.3s2 .9 2 2.3V17M12 10.8V17"></path>
     </>
   )}
+  {name === 'pause' && <path d="M9 5.5v13M15 5.5v13"></path>}
+  {name === 'play' && <path d="M8.5 5.5v13L19 12 8.5 5.5Z"></path>}
 </svg>

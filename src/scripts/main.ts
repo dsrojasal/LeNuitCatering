@@ -315,3 +315,138 @@ contactForm?.addEventListener('submit', (event) => {
 
 /* Filter status initial */
 setGalleryFilter(activeFilter);
+
+/* Hero background video */
+const hero = qs<HTMLElement>('[data-hero]');
+const heroVideo = qs<HTMLVideoElement>('[data-hero-video]');
+const heroVideoToggle = qs<HTMLButtonElement>('[data-hero-video-toggle]');
+
+if (hero && heroVideo && heroVideoToggle) {
+  const network = (
+    navigator as Navigator & {
+      connection?: { saveData?: boolean; effectiveType?: string };
+    }
+  ).connection;
+  const slowNetwork =
+    Boolean(network?.saveData) ||
+    network?.effectiveType === 'slow-2g' ||
+    network?.effectiveType === '2g';
+  const canLoadVideo = !reduceMotion && !slowNetwork;
+  let userPaused = false;
+  let loaded = false;
+
+  const setToggleState = (paused: boolean) => {
+    heroVideoToggle.dataset.paused = String(paused);
+    heroVideoToggle.setAttribute(
+      'aria-label',
+      paused ? 'Reproducir video de fondo' : 'Pausar video de fondo',
+    );
+  };
+
+  const playVideo = () => {
+    const attempt = heroVideo.play();
+    if (attempt) {
+      attempt.catch(() => setToggleState(true));
+    }
+  };
+
+  const loadVideo = () => {
+    if (loaded) return;
+    loaded = true;
+
+    const base = window.matchMedia('(min-width: 900px)').matches
+      ? '/videos/hero-1440'
+      : '/videos/hero-mobile';
+
+    for (const item of [
+      { src: `${base}.webm`, type: 'video/webm' },
+      { src: `${base}.mp4`, type: 'video/mp4' },
+    ]) {
+      const source = document.createElement('source');
+      source.src = item.src;
+      source.type = item.type;
+      heroVideo.append(source);
+    }
+
+    heroVideo.addEventListener(
+      'canplay',
+      () => {
+        hero.classList.add('has-video');
+        heroVideoToggle.hidden = false;
+        setToggleState(false);
+        playVideo();
+      },
+      { once: true },
+    );
+
+    heroVideo.addEventListener('error', () => {
+      heroVideoToggle.hidden = true;
+    });
+
+    heroVideo.load();
+  };
+
+  heroVideo.addEventListener('play', () => {
+    hero.classList.add('has-video');
+    setToggleState(false);
+  });
+
+  heroVideo.addEventListener('pause', () => setToggleState(true));
+
+  heroVideoToggle.addEventListener('click', () => {
+    if (heroVideo.paused) {
+      userPaused = false;
+      playVideo();
+    } else {
+      userPaused = true;
+      heroVideo.pause();
+    }
+  });
+
+  if (!canLoadVideo) {
+    heroVideoToggle.hidden = true;
+  } else {
+    window.addEventListener(
+      'load',
+      () => {
+        const requestIdle = (
+          window as Window & {
+            requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+          }
+        ).requestIdleCallback;
+
+        if (requestIdle) {
+          requestIdle(loadVideo, { timeout: 2500 });
+        } else {
+          setTimeout(loadVideo, 1000);
+        }
+      },
+      { once: true },
+    );
+  }
+
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (!loaded) return;
+        if (!entry.isIntersecting) {
+          heroVideo.pause();
+        } else if (!userPaused && !document.hidden) {
+          playVideo();
+        }
+      },
+      { threshold: 0.12 },
+    );
+
+    heroObserver.observe(hero);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (!loaded) return;
+    if (document.hidden) {
+      heroVideo.pause();
+    } else if (!userPaused) {
+      playVideo();
+    }
+  });
+}

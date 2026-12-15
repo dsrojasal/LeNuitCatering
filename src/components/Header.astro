@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo.png';
+import BrandMark from './BrandMark.astro';
 import { site } from '../data/config';
 import Icon from './Icon.astro';
 ---
@@ -9,7 +8,7 @@ import Icon from './Icon.astro';
   <div class="shell header-inner">
     <a class="brand" href="#inicio" aria-label="La Nuit Catering, ir al inicio">
       <span class="brand-mark">
-        <Image src={logo} alt="" width={64} height={64} loading="eager" decoding="async" />
+        <BrandMark size={48} />
       </span>
       <span>
         <span class="brand-name">LA NUIT</span>
@@ -44,7 +43,7 @@ import Icon from './Icon.astro';
     <div class="mobile-menu-top">
       <a class="brand" href="#inicio" data-menu-close>
         <span class="brand-mark">
-          <Image src={logo} alt="" width={64} height={64} loading="lazy" decoding="async" />
+          <BrandMark size={40} />
         </span>
         <span>
           <span class="brand-name">LA NUIT</span>

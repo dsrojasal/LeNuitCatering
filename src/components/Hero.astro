@@ -1,52 +1,68 @@
 ---
-import { Picture } from 'astro:assets';
-import { featuredImage } from '../data/portfolio';
+import Icon from './Icon.astro';
 ---
 
-<section class="hero" id="inicio" aria-labelledby="hero-title">
+<section class="hero" id="inicio" aria-labelledby="hero-title" data-hero>
+  <div class="hero-media" aria-hidden="true">
+    <picture class="hero-poster">
+      <source srcset="/videos/hero-poster.avif" type="image/avif" />
+      <source srcset="/videos/hero-poster.webp" type="image/webp" />
+      <img
+        src="/videos/hero-poster.jpg"
+        alt=""
+        width="1440"
+        height="810"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </picture>
+    <video
+      class="hero-video"
+      data-hero-video
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster="/videos/hero-poster.jpg"
+      tabindex="-1"
+    ></video>
+  </div>
+
   <div class="hero-inner shell">
-    <div class="hero-copy">
-      <div class="hero-brandline">
-        <p class="hero-wordmark">LA NUIT</p>
+    <div class="hero-top">
+      <div class="hero-brand">
+        <div class="hero-brandline">
+          <p class="hero-wordmark">LA NUIT</p>
+        </div>
+        <p class="hero-submark">Catering &amp; Experiences</p>
       </div>
-      <p class="hero-submark">Catering &amp; Experiences</p>
 
-      <h1 class="hero-title" id="hero-title">La noche empieza en la mesa.</h1>
-      <p class="hero-lede">
-        Catering de autor en Bogotá para bodas, celebraciones privadas y eventos de empresa.
-        Cocina de temporada, montaje cuidado y servicio impecable.
-      </p>
-
-      <div class="hero-actions">
-        <a class="btn btn--gold" href="#contacto">Diseñemos tu menú</a>
-        <a class="link-line" href="#carta">Ver la carta</a>
+      <div class="hero-heading">
+        <h1 class="hero-title" id="hero-title">La noche empieza en la mesa.</h1>
+        <p class="hero-lede">
+          Catering de autor en Bogotá para bodas, celebraciones privadas y eventos de empresa.
+          Cocina de temporada, montaje cuidado y servicio impecable.
+        </p>
       </div>
     </div>
 
-    <div class="hero-moon-wrap">
-      <div class="hero-moon">
-        <Picture
-          src={featuredImage}
-          formats={['avif', 'webp']}
-          fallbackFormat="jpg"
-          widths={[480, 720, 960, 1200]}
-          sizes="(max-width: 900px) 72vw, 36vw"
-          alt="Orzo cremoso con salmón y espárragos salteados de La Nuit Catering"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-          quality={82}
-        />
-      </div>
-      <svg class="hero-moon-ring" viewBox="0 0 200 200" aria-hidden="true">
-        <circle cx="100" cy="100" r="97" pathLength="1"></circle>
-      </svg>
-      <p class="hero-moon-note">
-        Orzo cremoso con salmón<br />
-        y espárragos salteados
-      </p>
+    <div class="hero-actions">
+      <a class="btn btn--gold" href="#contacto">Diseñemos tu menú</a>
+      <a class="btn btn--ghost" href="#carta">Ver la carta</a>
     </div>
   </div>
+
+  <button
+    class="hero-video-toggle"
+    type="button"
+    data-hero-video-toggle
+    data-paused="false"
+    aria-label="Pausar video de fondo"
+    hidden
+  >
+    <Icon name="pause" size={14} class="icon-pause" />
+    <Icon name="play" size={14} class="icon-play" />
+  </button>
 
   <div class="hero-footer shell">
     <p>Bogotá, Colombia</p>

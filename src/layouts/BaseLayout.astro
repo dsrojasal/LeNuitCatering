@@ -119,6 +119,14 @@ const schema = {
       crossorigin
     />
 
+    <link
+      rel="preload"
+      href="/videos/hero-poster.avif"
+      as="image"
+      type="image/avif"
+      fetchpriority="high"
+    />
+
     <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
   </head>
   <body>
