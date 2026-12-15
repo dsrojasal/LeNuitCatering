@@ -95,12 +95,23 @@ if (revealNodes.length > 0) {
   }
 }
 
-/* Gallery filtering */
+/* Gallery filtering + progressive loading */
 const gallery = qs<HTMLElement>('[data-gallery]');
 const galleryItems = qsa<HTMLButtonElement>('[data-gallery-item]', gallery ?? document);
 const filterButtons = qsa<HTMLButtonElement>('[data-filter]');
 const galleryStatus = qs<HTMLElement>('[data-gallery-status]');
+const galleryMore = qs<HTMLElement>('[data-gallery-more]');
+const galleryLoadButton = qs<HTMLButtonElement>('[data-gallery-load]');
+const galleryLessButton = qs<HTMLButtonElement>('[data-gallery-less]');
+const GALLERY_PAGE_SIZE = 12;
 let activeFilter = 'all';
+let loadedCount = GALLERY_PAGE_SIZE;
+
+function filteredGalleryItems(): HTMLButtonElement[] {
+  return galleryItems.filter(
+    (item) => activeFilter === 'all' || item.dataset.category === activeFilter,
+  );
+}
 
 function visibleGalleryItems(): HTMLButtonElement[] {
   return galleryItems.filter((item) => !item.hidden);
@@ -117,26 +128,45 @@ function applyGalleryLayout(items: HTMLButtonElement[]) {
   });
 }
 
+function updateGalleryControls() {
+  const total = filteredGalleryItems().length;
+  const hasMore = loadedCount < total;
+  const canCollapse = loadedCount > GALLERY_PAGE_SIZE;
+
+  if (galleryMore) galleryMore.hidden = !hasMore && !canCollapse;
+  if (galleryLoadButton) galleryLoadButton.hidden = !hasMore;
+  if (galleryLessButton) galleryLessButton.hidden = !canCollapse;
+}
+
+function applyGalleryVisibility() {
+  const items = filteredGalleryItems();
+  const shown = new Set(items.slice(0, loadedCount));
+
+  /* Se recorre la lista completa para ocultar tanto las fotos fuera del filtro
+     como las que aún no se han cargado. */
+  galleryItems.forEach((item) => {
+    item.hidden = !shown.has(item);
+  });
+
+  applyGalleryLayout(visibleGalleryItems());
+  updateGalleryControls();
+
+  if (galleryStatus) {
+    const label = activeFilter === 'all' ? 'Todo' : activeFilter;
+    galleryStatus.textContent = `${items.length} platos en ${label.toLowerCase()}.`;
+  }
+}
+
 function setGalleryFilter(filter: string) {
   activeFilter = filter;
+  loadedCount = GALLERY_PAGE_SIZE;
 
   filterButtons.forEach((button) => {
     const isActive = button.dataset.filter === filter;
     button.setAttribute('aria-pressed', String(isActive));
   });
 
-  galleryItems.forEach((item) => {
-    item.hidden = filter !== 'all' && item.dataset.category !== filter;
-  });
-
-  const currentItems = visibleGalleryItems();
-  const label = filter === 'all' ? 'Todo' : filter;
-
-  applyGalleryLayout(currentItems);
-
-  if (galleryStatus) {
-    galleryStatus.textContent = `${currentItems.length} platos en ${label.toLowerCase()}.`;
-  }
+  applyGalleryVisibility();
 }
 
 filterButtons.forEach((button) => {
@@ -155,6 +185,34 @@ filterButtons.forEach((button) => {
   });
 });
 
+galleryLoadButton?.addEventListener('click', () => {
+  loadedCount = Math.min(loadedCount + GALLERY_PAGE_SIZE, filteredGalleryItems().length);
+  applyGalleryVisibility();
+});
+
+galleryLessButton?.addEventListener('click', () => {
+  loadedCount = GALLERY_PAGE_SIZE;
+
+  const scrollToPortfolio = () => {
+    qs<HTMLElement>('#carta')?.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  };
+
+  /* El colapso se desvanece con una transición de vista (igual que los
+     filtros) y la subida suave ocurre al terminar, no durante: así el
+     «Ver menos» deja de sentirse brusco. */
+  const viewDocument = document as ViewTransitionDocument;
+  if (viewDocument.startViewTransition && !reduceMotion) {
+    const transition = viewDocument.startViewTransition(applyGalleryVisibility);
+    transition.finished.finally(scrollToPortfolio).catch(() => undefined);
+  } else {
+    applyGalleryVisibility();
+    scrollToPortfolio();
+  }
+});
+
 /* Lightbox */
 const lightbox = qs<HTMLDialogElement>('#lightbox');
 const lightboxImage = qs<HTMLImageElement>('[data-lightbox-image]');
@@ -165,6 +223,13 @@ const lightboxDescription = qs<HTMLElement>('[data-lightbox-description]');
 const lightboxPrev = qs<HTMLButtonElement>('[data-lightbox-prev]');
 const lightboxNext = qs<HTMLButtonElement>('[data-lightbox-next]');
 const lightboxClose = qs<HTMLButtonElement>('[data-lightbox-close]');
+const lightboxFigure = qs<HTMLElement>('.lightbox-figure');
+
+if (lightboxImage) {
+  const clearLightboxLoading = () => lightboxFigure?.classList.remove('is-loading');
+  lightboxImage.addEventListener('load', clearLightboxLoading);
+  lightboxImage.addEventListener('error', clearLightboxLoading);
+}
 
 let activeCards: HTMLButtonElement[] = [];
 let activeIndex = 0;
@@ -186,6 +251,44 @@ function bestImageSource(card: HTMLButtonElement): string | null {
   return largest ?? image.currentSrc ?? image.src;
 }
 
+/* Precarga acotada: en segundo plano se descargan la foto anterior y las
+   PRELOAD_AHEAD siguientes en la dirección del recorrido, nunca la galería
+   completa. Al pulsar «siguiente», la imagen ya suele estar en la caché y
+   aparece al instante; cada URL se precarga una sola vez. */
+const PRELOAD_AHEAD = 5;
+const preloadedSources = new Set<string>();
+
+function preloadLightboxSource(card: HTMLButtonElement | null | undefined) {
+  if (!card) return;
+
+  const url = bestImageSource(card);
+  if (!url || preloadedSources.has(url)) return;
+
+  preloadedSources.add(url);
+  const loader = new Image();
+  loader.decoding = 'async';
+  /* Prioridad baja: la precarga nunca compite con la foto que se está
+     viendo en el visor en ese momento. */
+  loader.fetchPriority = 'low';
+  loader.src = url;
+}
+
+function preloadNeighborhood(direction: 1 | -1 = 1) {
+  const total = activeCards.length;
+  if (total === 0) return;
+
+  const at = (offset: number) => activeCards[(activeIndex + offset + total * 4) % total];
+
+  /* La anterior, por si el usuario vuelve atrás. */
+  preloadLightboxSource(at(-1));
+
+  /* El visor va siempre varios pasos por delante: «siguiente» casi nunca
+     tiene que esperar una descarga. */
+  for (let step = 1; step <= PRELOAD_AHEAD; step += 1) {
+    preloadLightboxSource(at(direction * step));
+  }
+}
+
 function updateLightbox(card: HTMLButtonElement, index: number) {
   const image = qs<HTMLImageElement>('img', card);
   const source = bestImageSource(card);
@@ -193,6 +296,11 @@ function updateLightbox(card: HTMLButtonElement, index: number) {
 
   lightboxImage.removeAttribute('srcset');
   lightboxImage.removeAttribute('sizes');
+
+  /* El spinner solo aparece cuando la foto va a cambiar de verdad; si la
+     imagen ya está cargada no parpadea. */
+  const sameSource = lightboxImage.getAttribute('src') === source;
+  lightboxFigure?.classList.toggle('is-loading', !sameSource);
   lightboxImage.src = source;
   lightboxImage.alt = card.dataset.alt ?? image.alt;
   lightboxImage.width = image.width || 1200;
@@ -218,22 +326,37 @@ function updateLightbox(card: HTMLButtonElement, index: number) {
 function showLightbox(card: HTMLButtonElement) {
   if (!lightbox) return;
 
-  activeCards = visibleGalleryItems();
+  /* Todas las fotos del filtro activo, aunque la galería aún no las haya cargado:
+     el visor las va cargando solo al llegar a ellas. */
+  activeCards = filteredGalleryItems();
   activeIndex = Math.max(0, activeCards.indexOf(card));
   lightboxTrigger = card;
 
   updateLightbox(card, activeIndex);
+  preloadNeighborhood();
   lightbox.showModal();
 }
 
 function stepLightbox(direction: 1 | -1) {
   if (!lightbox?.open || activeCards.length === 0) return;
 
-  activeIndex = (activeIndex + direction + activeCards.length) % activeCards.length;
+  let nextIndex = activeIndex + direction;
+
+  if (nextIndex >= activeCards.length) nextIndex = 0;
+  if (nextIndex < 0) nextIndex = activeCards.length - 1;
+
+  /* Si la foto todavía no está cargada en la galería, carga más para poder verla. */
+  if (nextIndex >= loadedCount) {
+    loadedCount = Math.min(activeCards.length, nextIndex + GALLERY_PAGE_SIZE);
+    applyGalleryVisibility();
+  }
+
+  activeIndex = nextIndex;
   const nextCard = activeCards[activeIndex];
   if (!nextCard) return;
 
   updateLightbox(nextCard, activeIndex);
+  preloadNeighborhood(direction);
 }
 
 galleryItems.forEach((card) => {
@@ -260,8 +383,40 @@ lightbox?.addEventListener('keydown', (event) => {
   }
 });
 
+/* Swipe para pasar de foto en el celular */
+let swipeStartX = 0;
+let swipeStartY = 0;
+
+lightbox?.addEventListener(
+  'touchstart',
+  (event) => {
+    const touch = event.touches[0];
+    if (!touch) return;
+    swipeStartX = touch.clientX;
+    swipeStartY = touch.clientY;
+  },
+  { passive: true },
+);
+
+lightbox?.addEventListener(
+  'touchend',
+  (event) => {
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+
+    const deltaX = touch.clientX - swipeStartX;
+    const deltaY = touch.clientY - swipeStartY;
+
+    if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+      stepLightbox(deltaX < 0 ? 1 : -1);
+    }
+  },
+  { passive: true },
+);
+
 lightbox?.addEventListener('close', () => {
   lightboxTrigger?.focus();
+  lightboxFigure?.classList.remove('is-loading');
   if (lightboxImage) {
     lightboxImage.removeAttribute('srcset');
     lightboxImage.src = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';

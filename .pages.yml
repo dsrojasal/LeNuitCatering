@@ -329,6 +329,18 @@ content:
           - name: allLabel
             label: Texto del filtro Todo
             type: string
+          - name: moreLabel
+            label: Texto del botón "Ver más fotos"
+            type: string
+            description: >-
+              Aparece debajo del portafolio para cargar más fotos de a poco.
+              Si lo dejas vacío se usa "Ver más fotos".
+          - name: lessLabel
+            label: Texto del enlace "Ver menos"
+            type: string
+            description: >-
+              Aparece cuando ya cargaste más fotos, para volver a mostrar solo
+              las primeras. Si lo dejas vacío se usa "Ver menos".
           - name: empty
             label: Mensaje si no hay platos
             type: text

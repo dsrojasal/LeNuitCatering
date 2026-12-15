@@ -19,6 +19,8 @@ const hasDishes = dishes.length > 0;
 const hasFilters = hasDishes;
 const hasNote = Boolean(portfolio.note.trim());
 const hasAside = hasFilters || hasNote;
+const moreLabel = portfolio.moreLabel?.trim() || 'Ver más fotos';
+const lessLabel = portfolio.lessLabel?.trim() || 'Ver menos';
 ---
 
 <section class="section portfolio" id="carta" aria-labelledby="portfolio-title">
@@ -116,6 +118,19 @@ const hasAside = hasFilters || hasNote;
                     </div>
                   </button>
                 ))}
+              </div>
+              <div class="portfolio-more" data-gallery-more hidden>
+                <button
+                  class="btn btn--forest portfolio-more-button"
+                  type="button"
+                  data-gallery-load
+                >
+                  <span>{moreLabel}</span>
+                  <Icon name="arrow" size={16} class="portfolio-more-icon" />
+                </button>
+                <button class="portfolio-less" type="button" data-gallery-less hidden>
+                  {lessLabel}
+                </button>
               </div>
               <p class="sr-only" aria-live="polite" data-gallery-status></p>
             </>

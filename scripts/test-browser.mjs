@@ -84,26 +84,79 @@ try {
     await page.waitForTimeout(120);
   }
 
-  const revealed = await page.evaluate(
-    () => [...document.querySelectorAll('.plate-card')].filter((card) => card.classList.contains('is-inview')).length,
+  const revealed = await page.evaluate(() => ({
+    inview: [...document.querySelectorAll('.plate-card.is-inview')].length,
+    visible: [...document.querySelectorAll('[data-gallery-item]')].filter((card) => !card.hidden).length,
+  }));
+  check(
+    revealed.visible > 0 && revealed.inview >= revealed.visible,
+    `Tarjetas reveladas tras el scroll (${revealed.inview}/${revealed.visible})`,
   );
-  check(revealed > 15, `Tarjetas reveladas tras el scroll (${revealed})`);
 
   await page.evaluate(() => {
     const grid = document.querySelector('[data-gallery]');
     if (grid) window.scrollTo(0, grid.getBoundingClientRect().top + window.scrollY - 100);
   });
   await page.waitForTimeout(300);
+
+  /* Ver más / Ver menos */
+  const galleryTotals = await page.evaluate(() => ({
+    all: document.querySelectorAll('[data-gallery-item]').length,
+    visible: [...document.querySelectorAll('[data-gallery-item]')].filter((card) => !card.hidden).length,
+  }));
+  check(galleryTotals.visible === 12, `La galería inicia con 12 fotos (${galleryTotals.visible})`);
+
+  await page.click('[data-gallery-load]');
+  await page.waitForTimeout(400);
+  const afterMore = await page.evaluate(() => ({
+    visible: [...document.querySelectorAll('[data-gallery-item]')].filter((card) => !card.hidden).length,
+    lessShown: document.querySelector('[data-gallery-less]')?.hidden === false,
+  }));
+  const moreExpected = Math.min(24, galleryTotals.all);
+  check(afterMore.visible === moreExpected, `Ver más muestra ${moreExpected} fotos (${afterMore.visible})`);
+  check(afterMore.lessShown, 'Ver menos aparece al cargar más fotos');
+
+  await page.click('[data-gallery-less]');
+  /* Espera a que terminen la transición de vista y el scroll suave: el
+     top de la sección debe quedar positivo (scroll-margin del header) y
+     estable entre muestreos, no en la posición intermedia del colapso. */
+  const collapsed = await page
+    .waitForFunction(
+      () => {
+        const section = document.querySelector('#carta');
+        if (!section) return false;
+        const top = section.getBoundingClientRect().top;
+        const stable =
+          window.__lessTop !== undefined && Math.abs(top - window.__lessTop) < 2;
+        window.__lessTop = top;
+        return top > 0 && top < 160 && stable;
+      },
+      undefined,
+      { timeout: 8000, polling: 300 },
+    )
+    .then(() => true)
+    .catch(() => false);
+  const afterLess = await page.evaluate(() => ({
+    visible: [...document.querySelectorAll('[data-gallery-item]')].filter((card) => !card.hidden).length,
+    top: Math.round(document.querySelector('#carta')?.getBoundingClientRect().top ?? -999),
+  }));
+  check(afterLess.visible === 12, `Ver menos colapsa a 12 fotos (${afterLess.visible})`);
+  check(collapsed, `Ver menos vuelve al inicio de la sección (${afterLess.top}px)`);
+
   await page.click('[data-filter="Postres"]');
   await page.waitForTimeout(800);
   const filtered = await page.evaluate(() => ({
     visible: [...document.querySelectorAll('[data-gallery-item]')].filter((card) => !card.hidden).length,
+    expected: Number(document.querySelector('[data-filter="Postres"] .filter-count')?.textContent),
     pressed: document.querySelector('[data-filter="Postres"]')?.getAttribute('aria-pressed'),
     status: document.querySelector('[data-gallery-status]')?.textContent,
   }));
-  check(filtered.visible === 5, `Filtro Postres muestra 5 platos (${filtered.visible})`);
+  check(
+    filtered.expected > 0 && filtered.visible === filtered.expected,
+    `Filtro Postres muestra sus ${filtered.expected} platos (${filtered.visible})`,
+  );
   check(filtered.pressed === 'true', 'Filtro activo con aria-pressed');
-  check(Boolean(filtered.status?.includes('5')), 'Estado accesible del filtro');
+  check(Boolean(filtered.status?.includes(String(filtered.expected))), 'Estado accesible del filtro');
 
   await page.click('[data-gallery-item]:not([hidden])');
   await page.waitForTimeout(500);
@@ -120,10 +173,28 @@ try {
 
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(300);
-  const secondTitle = await page.evaluate(
-    () => document.querySelector('[data-lightbox-title]')?.textContent,
-  );
-  check(secondTitle !== lightbox.title, 'Navegación con flechas en el lightbox');
+  const second = await page.evaluate(() => ({
+    title: document.querySelector('[data-lightbox-title]')?.textContent,
+    image: document.querySelector('[data-lightbox-image]')?.getAttribute('src'),
+  }));
+  check(second.title !== lightbox.title, 'Navegación con flechas en el lightbox');
+  check(Boolean(second.image) && second.image !== lightbox.image, 'El visor cambia a la imagen de la siguiente foto');
+
+  /* La imagen debe estar realmente descargada (no solo tener otro src):
+     es la falla que el usuario reportó al pasar a la siguiente foto. */
+  const imageReady = await page.evaluate(async () => {
+    const img = document.querySelector('[data-lightbox-image]');
+    if (!img) return false;
+    if (!img.complete || img.naturalWidth === 0) {
+      await new Promise((resolve) => {
+        const timer = window.setTimeout(resolve, 8000);
+        img.addEventListener('load', () => { window.clearTimeout(timer); resolve(null); }, { once: true });
+        img.addEventListener('error', () => { window.clearTimeout(timer); resolve(null); }, { once: true });
+      });
+    }
+    return img.complete && img.naturalWidth > 0;
+  });
+  check(imageReady, 'La imagen del visor queda cargada al pasar a la siguiente');
 
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
@@ -175,7 +246,12 @@ try {
     };
     document.querySelector('#nombre').value = 'Prueba';
     document.querySelector('#telefono').value = '3001234567';
-    document.querySelector('#evento').value = 'Boda';
+    /* Elige la primera opción real del select: las opciones se editan desde
+       Pages CMS y el test no debe depender de una opción fija. */
+    const eventSelect = document.querySelector('#evento');
+    if (eventSelect) {
+      eventSelect.value = [...eventSelect.options].find((option) => option.value)?.value ?? '';
+    }
     document.querySelector('#mensaje').value = 'Mensaje de prueba';
     document.querySelector('[data-contact-form]').requestSubmit();
     return opened;

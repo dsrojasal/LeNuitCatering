@@ -1079,6 +1079,46 @@
   color: var(--chocolate);
 }
 
+/* Portfolio: cargar más fotos */
+.portfolio-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.portfolio-more-button {
+  min-width: min(17rem, 100%);
+}
+
+.portfolio-more-icon {
+  transform: rotate(90deg);
+  transition: transform 280ms var(--ease);
+}
+
+.portfolio-more-button:hover .portfolio-more-icon,
+.portfolio-more-button:focus-visible .portfolio-more-icon {
+  transform: rotate(90deg) translateX(3px);
+}
+
+.portfolio-less {
+  border: 0;
+  background: transparent;
+  padding: 0.35rem 0.6rem;
+  color: color-mix(in srgb, var(--forest) 58%, transparent);
+  font-family: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: color 250ms ease;
+}
+
+.portfolio-less:hover,
+.portfolio-less:focus-visible {
+  color: var(--forest);
+}
+
 /* Services */
 .services {
   background:
@@ -1636,6 +1676,7 @@
 }
 
 .lightbox-figure {
+  position: relative;
   display: flex;
   min-height: 0;
   align-items: center;
@@ -1648,6 +1689,29 @@
   width: 100%;
   max-height: calc(92dvh - 2rem);
   object-fit: contain;
+  transition: opacity 240ms ease;
+}
+
+/* Mientras la siguiente foto se descarga, la anterior se atenúa y aparece
+   un spinner: se nota que el visor está preparando la imagen y no se
+   queda «pegado». */
+.lightbox-figure.is-loading img {
+  opacity: 0.55;
+}
+
+.lightbox-figure.is-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin: -1.05rem 0 0 -1.05rem;
+  border: 2px solid color-mix(in srgb, var(--ivory) 22%, transparent);
+  border-top-color: var(--brass);
+  border-radius: 50%;
+  animation: lightbox-spin 750ms linear infinite;
+  pointer-events: none;
 }
 
 .lightbox-info {
@@ -1666,9 +1730,12 @@
 }
 
 .lightbox-count {
+  border: 1px solid color-mix(in srgb, var(--ivory) 24%, transparent);
+  padding: 0.4rem 0.75rem;
   color: var(--sand);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
 }
 
 .lightbox-close {
@@ -1847,6 +1914,12 @@
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lightbox-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

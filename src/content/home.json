@@ -32,6 +32,8 @@
     "lede": "Platos que salieron de nuestra cocina y llegaron a una mesa. Una selección de entradas, fuertes, postres y pequeños bocados para imaginar tu propio evento.",
     "note": "Cada menú se diseña para el evento. Estas son algunas de las creaciones que podemos adaptar a tu mesa.",
     "allLabel": "Todo",
+    "moreLabel": "Ver más fotos",
+    "lessLabel": "Ver menos",
     "empty": "Pronto compartiremos nuevos platos."
   },
   "services": {
