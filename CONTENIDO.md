@@ -15,7 +15,7 @@ Estos cambios todavía están en tu computador, sin commit. Cuando decidas publi
 
 En el menú lateral verás:
 
-- **Datos generales:** marca, Google/redes, contacto, WhatsApp, Instagram, menú y textos de accesibilidad.
+- **Datos generales:** marca, Google/redes, contacto, WhatsApp, Instagram, TikTok, menú y textos de accesibilidad.
 - **Página de inicio:** portada, Sobre Luna, textos de La carta, Experiencias, Cómo trabajamos, Contacto/formulario y pie de página.
 - **La carta (platos y fotos):** lista de platos y orden de las categorías.
 - **Fotos de la carta:** biblioteca de imágenes de los platos.

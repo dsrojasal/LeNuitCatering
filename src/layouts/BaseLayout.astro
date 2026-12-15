@@ -41,7 +41,7 @@ const schema = {
     addressLocality: 'Bogotá',
     addressCountry: 'CO',
   },
-  sameAs: [site.contact.instagram],
+  sameAs: [site.contact.instagram, site.contact.tiktok].filter(Boolean),
   ...(serviceNames.length > 0 && {
     hasOfferCatalog: {
       '@type': 'OfferCatalog',

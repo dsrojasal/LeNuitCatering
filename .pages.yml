@@ -67,6 +67,16 @@ content:
             label: Usuario de Instagram
             type: string
             required: true
+          - name: tiktok
+            label: Enlace de TikTok
+            type: string
+            description: >-
+              Opcional. Si lo dejas vacío, el enlace de TikTok desaparece de la
+              página. Ejemplo: https://www.tiktok.com/@lanuit.catering
+          - name: tiktokLabel
+            label: Usuario de TikTok
+            type: string
+            description: 'Opcional. Ejemplo: @lanuit.catering'
           - name: location
             label: Ubicación
             type: string
@@ -201,6 +211,9 @@ content:
             type: string
           - name: instagramAria
             label: Descripción del enlace de Instagram
+            type: string
+          - name: tiktokAria
+            label: Descripción del enlace de TikTok
             type: string
           - name: whatsappAria
             label: Descripción del enlace de WhatsApp
@@ -413,6 +426,9 @@ content:
             type: string
           - name: instagramNote
             label: Nota bajo Instagram
+            type: string
+          - name: tiktokNote
+            label: Nota bajo TikTok
             type: string
           - name: formTitle
             label: Título del formulario

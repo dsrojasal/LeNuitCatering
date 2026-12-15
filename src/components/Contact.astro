@@ -46,6 +46,26 @@ const { form } = contact;
             }
           </span>
         </div>
+        {
+          site.contact.tiktok.trim() && (
+            <div class="contact-detail">
+              <Icon name="tiktok" size={19} />
+              <span>
+                <a href={site.contact.tiktok} target="_blank" rel="noopener noreferrer">
+                  {site.contact.tiktokLabel}
+                </a>
+                {
+                  contact.tiktokNote.trim() && (
+                    <>
+                      <br />
+                      {contact.tiktokNote}
+                    </>
+                  )
+                }
+              </span>
+            </div>
+          )
+        }
         <div class="contact-detail">
           <Icon name="pin" size={19} />
           <span>{site.contact.location}</span>

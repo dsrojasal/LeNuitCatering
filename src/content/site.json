@@ -11,6 +11,8 @@
     "whatsapp": "https://wa.me/573007666642",
     "instagram": "https://www.instagram.com/lenuitcatering_?igsh=MXY2anh6NGlnbTBiZQ==",
     "instagramLabel": "@lenuitcatering_",
+    "tiktok": "https://www.tiktok.com/@lanuit.catering",
+    "tiktokLabel": "@lanuit.catering",
     "location": "Bogotá, Colombia",
     "hours": "Lunes a sábado, 9:00 a 19:00"
   },
@@ -66,6 +68,7 @@
     "footerRights": "Todos los derechos reservados.",
     "footerCredit": "Creado por",
     "instagramAria": "Instagram de La Nuit Catering",
+    "tiktokAria": "TikTok de La Nuit Catering",
     "whatsappAria": "WhatsApp de La Nuit Catering"
   }
 }

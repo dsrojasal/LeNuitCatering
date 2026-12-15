@@ -32,6 +32,19 @@ const year = new Date().getFullYear();
           >
             <Icon name="whatsapp" size={18} />
           </a>
+          {
+            site.contact.tiktok.trim() && (
+              <a
+                class="social-button"
+                href={site.contact.tiktok}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={site.labels.tiktokAria}
+              >
+                <Icon name="tiktok" size={18} />
+              </a>
+            )
+          }
         </div>
       </div>
 
@@ -57,6 +70,13 @@ const year = new Date().getFullYear();
           <a href={site.contact.instagram} target="_blank" rel="noopener noreferrer">
             {site.contact.instagramLabel}
           </a>
+          {
+            site.contact.tiktok.trim() && (
+              <a href={site.contact.tiktok} target="_blank" rel="noopener noreferrer">
+                {site.contact.tiktokLabel}
+              </a>
+            )
+          }
           <span>{site.contact.location}</span>
           <span>{site.contact.hours}</span>
         </nav>
