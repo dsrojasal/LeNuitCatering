@@ -232,6 +232,55 @@
       "description": "Cordón blue bañado en salsa de champiñones con queso azul y reducción de remolacha acompañado de espárragos salteados en mantequilla",
       "image": "/src/assets/portfolio/imagen118.jpeg",
       "alt": "Cordón blue bañado en salsa de champiñones con queso azul y reducción de remolacha acompañado de espárragos salteados en mantequilla de La Nuit Catering"
+    },
+    {
+      "title": "Un bocado único",
+      "category": "Pasabocas",
+      "description": "Capresse (tomates confitados, jamon serrano y un toque de aceite de pesto)",
+      "image": "/src/assets/portfolio/imagen119.jpeg",
+      "alt": "Capresse (tomates confitados, jamon serrano y un toque de aceite de pesto) de La Nuit Catering"
+    },
+    {
+      "title": "Croqueta",
+      "category": "Pasabocas",
+      "description": "Croqueta de papa pollo y tocineta en una cama de salsa de alcaparras",
+      "image": "/src/assets/portfolio/imagen120.jpg",
+      "alt": "Croqueta de papa pollo y tocineta en una cama de salsa de alcaparras de La Nuit Catering "
+    },
+    {
+      "title": "Mini ensalada cesar",
+      "category": "Pasabocas",
+      "description": "Croqueta de papa pollo y tocineta en una cama de salsa de alcaparras",
+      "image": "/src/assets/portfolio/imagen221.jpg",
+      "alt": "Croqueta de papa pollo y tocineta en una cama de salsa de alcaparras de La Nuit Catering"
+    },
+    {
+      "title": "Chicharrón ",
+      "category": "Pasabocas ",
+      "description": "Crujiente chicharrón en una cama de guacamole",
+      "image": "/src/assets/portfolio/imagen122.jpg",
+      "alt": "Crujiente chicharrón en una cama de guacamole de La Nuit Catering"
+    },
+    {
+      "title": "Ceviche",
+      "category": "Pasabocas",
+      "description": "Delicioso bocado de ceviche de chicharrón  con pimentón y cebollas encurtidas",
+      "image": "/src/assets/portfolio/img-0987.jpg",
+      "alt": "Delicioso bocado de ceviche de chicharrón  con pimentón y cebollas encurtidas de La Nuit Catering"
+    },
+    {
+      "title": "#amantesdelpistacho",
+      "category": "Pasabocas",
+      "description": "Bocado de queso brie con salsa de pistacho y pistachos crujientes",
+      "image": "/src/assets/portfolio/img-0972.jpg",
+      "alt": "Bocado de queso brie con salsa de pistacho y pistachos crujientes de La Nuit Catering"
+    },
+    {
+      "title": "Bruschetta",
+      "category": "Pasabocas",
+      "description": "Pan baguette con queso brie bañado en una mermelada de mora artesanal",
+      "image": "/src/assets/portfolio/img-0952.jpg",
+      "alt": "Pan baguette con queso brie bañado en una mermelada de mora artesanal de La Nuit Catering"
     }
   ]
 }
